@@ -12,7 +12,7 @@ Group componement for create any criteria to search.
 ### Component statements
 * HasAllComplete : true if all sub component are completed
 * IsOnEdit : if sub element is IsOnEdit statement
-### Event
+### Events
 * Completed : All sub element values are selected
 * Created : Before sub elements are édited on new criteria création
 
@@ -21,7 +21,7 @@ This first subs elements of criteriaGroup that contain selctor for Class, object
 ### Component statements
 * HasInputsCompleted
 * IsOnEdit
-### Event
+### Events
 * StartEdit
 * EndEdit
 * Completed
@@ -31,7 +31,7 @@ In the group containers inout type are interactive eelement to select values of 
 ### Component statements
 * IsCompleted
 * IsOnEdit
-### Event
+### Events
 * StartEdit
 * EndEdit
 * Completed
