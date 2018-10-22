@@ -37,6 +37,6 @@ In the group containers inout type are interactive eelement to select values of 
 * Completed
 
 ## Contextual component
-To retrive were the CriteriaGroup is use for apply any rules for construct criteria
+To retrive where the CriteriaGroup is use for apply any rules for construct criteria
 ChidrensCriteriaGroup and Context are instance of corresponding CriteriaGroup
 
