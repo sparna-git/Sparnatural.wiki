@@ -1,23 +1,26 @@
 # Components
 
-What are comcept on this code ? We have define any coponents for construct this GUI.
-Here is the structure to relate the components raltionships.
+What are the comcepts in this code ? We have defined components to construct the GUI.
+Here is how the components relate together.
 
 ![](https://github.com/sparna-git/SimSemSearch/blob/master/wiki/structure-components.png)
 
 # Components properties
 
 ## CriteriaGroup
-Group componement for create any criteria to search.
+Group component to create a criteria to search.
+
 ### Component statements
 * HasAllComplete : true if all sub component are completed
 * IsOnEdit : if sub element is IsOnEdit statement
+
 ### Events
 * Completed : All sub element values are selected
-* Created : Before sub elements are édited on new criteria création
+* Created : Before sub elements are edited on new criteria creation
 
-## Group contenairs
-This first subs elements of criteriaGroup that contain selctor for Class, objectProperties and selected values for Class
+## Group containers
+This first subs elements of criteriaGroup that contain selector for Class, objectProperties and selected values for Class
+
 ### Component statements
 * HasInputsCompleted
 * IsOnEdit
