@@ -3,6 +3,10 @@
 What are the comcepts in this code ? We have defined components to construct the GUI.
 Here is how the components relate together.
 
+Maquettes : 
+https://xd.adobe.com/view/e0016c2d-2e98-429b-6268-df37f4900db2-9630/
+OpenArcheo2018
+
 ![](https://github.com/sparna-git/SimSemSearch/blob/master/wiki/structure-components.png)
 
 # Components properties
