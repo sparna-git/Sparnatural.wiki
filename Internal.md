@@ -3,7 +3,7 @@
 What are the comcepts in this code ? We have defined components to construct the GUI.
 Here is how the components relate together.
 
-![](https://github.com/sparna-git/SimSemSearch/blob/master/wiki/structure-components.png)
+![](https://github.com/sparna-git/SimSemSearch/blob/master/documentation/structure-components.png)
 
 # Components properties
 
