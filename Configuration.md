@@ -3,11 +3,11 @@
 ### Constructor
 
 ```javascript
-			$('#ui-search').Sparnatural({
-			  	pathSpecSearch: 'config/spec-search.json',
-			  	language: "en"
-			  	// other parameters...
-			}) ;
+$('#ui-search').Sparnatural({
+  	pathSpecSearch: 'config/spec-search.json',
+  	language: "en"
+  	// other parameters... see below
+}) ;
 ```
 
 
@@ -24,7 +24,7 @@
 | Relative path to the directory where the static labels file can be found for translation. | 
 | **addDistinct** | `false` |
 | Whether the `DISTINCT` keyword should be inserted to the generated SPARQL query. | 
-| **typePredicate** | `http://www.w3.org/1999/02/22-rdf-syntax-ns#type` |
+| **typePredicate** | `c` |
 | The type predicate to use to generate the type criteria. Defaults to rdf:type, but could be changed to wdt:p31 for Wikidata integration. | 
 | **maxDepth** | `3` |
 | Maximum depth of the constructed query (number of inner 'Where' clauses). | 
@@ -33,10 +33,15 @@
 | **backgroundBaseColor** | `250,136,3` |
 | The base color to use as the background. This color should be given in the format 'R,G,B'. Transparency is applied to the base color to generate the color gradient. | 
 | **autocomplete** |  |
-| A Javascript object providing the necessary functions for the autocomplete widget. | 
+| A Javascript object providing the necessary functions for the autocomplete widget. See [below](#autocomplete-reference) | 
 | **list** |  |
 | A Javascript object providing the necessary functions for the list widget. | 
 | **dates** |  |
 | A Javascript object providing the necessary functions for the date widget. |
 | **onQueryUpdated** |  |
 | A Javascript `function(queryString, queryJson) { ... }` taking as a parameter the SPARQL query String and the SPARQL JSON data structure.| 
+
+
+### autocomplete reference
+
+The `autocomplete` object must provide the following
