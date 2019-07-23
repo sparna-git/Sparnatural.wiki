@@ -33,7 +33,7 @@ $('#ui-search').Sparnatural({
 | **backgroundBaseColor** | `250,136,3` |
 | The base color to use as the background. This color should be given in the format 'R,G,B'. Transparency is applied to the base color to generate the color gradient. | 
 | **autocomplete** |  |
-| A Javascript object providing the necessary functions for the autocomplete widget. See [below](#autocomplete-reference) | 
+| A Javascript object providing the necessary functions for the autocomplete widget. See the [autocomplete reference](#autocomplete-reference) | 
 | **list** |  |
 | A Javascript object providing the necessary functions for the list widget. | 
 | **dates** |  |
@@ -44,4 +44,37 @@ $('#ui-search').Sparnatural({
 
 ### autocomplete reference
 
-The `autocomplete` object must provide the following
+The `autocomplete` object must provide the following functions :
+
+```
+{
+	/**
+	 * This must return the URL that will be called when the user starts
+	 * typing a few letter in a search field.
+	 * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
+	 * @param {string} property - The predicate of the criteria currently being edited
+	 * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
+	 * @param {string} key - The letters that the user has typed in the search field.
+	 **/
+	url : function(domain, property, range, key) {
+		
+	},
+	listLocation: function(domain, property, range, data) {
+		return data;
+	},
+	elementLabel: function(element) {
+		return element.label;
+	},
+	elementUri: function(element) {
+		return element.uri;
+	},
+	enableMatch: function(domain, property, range) {
+		return false;
+	},
+}
+```
+
+### list reference
+
+
+### dates reference
