@@ -33,13 +33,13 @@ $('#ui-search').Sparnatural({
 | **backgroundBaseColor** | `250,136,3` |
 | The base color to use as the background. This color should be given in the format 'R,G,B'. Transparency is applied to the base color to generate the color gradient. | 
 | **autocomplete** |  |
-| A Javascript object providing the necessary functions for the autocomplete widget. See the [autocomplete reference](#autocomplete-reference) | 
+| A Javascript object providing the necessary functions for the autocomplete widget. See the [autocomplete reference](#autocomplete-reference) below | 
 | **list** |  |
-| A Javascript object providing the necessary functions for the list widget. | 
+| A Javascript object providing the necessary functions for the list widget. See the [list reference](#list-reference) below. | 
 | **dates** |  |
-| A Javascript object providing the necessary functions for the date widget. |
+| A Javascript object providing the necessary functions for the date widget. See the [dates reference](#dates-reference) below. |
 | **onQueryUpdated** |  |
-| A Javascript `function(queryString, queryJson) { ... }` taking as a parameter the SPARQL query String and the SPARQL JSON data structure.| 
+| A Javascript `function(queryString, queryJson) { ... }` taking as a parameter the SPARQL query String and the SPARQL JSON data structure. See the [onQueryUpdated reference](#onQueryUpdated-reference) below| 
 
 
 ### autocomplete reference
@@ -47,11 +47,12 @@ $('#ui-search').Sparnatural({
 The `autocomplete` object must provide the functions documented below.
 The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.com/guide) so interested readers are invited to refer to Easyautocomplete documentation for more information.
 
-```
+```javascript
 {
   /**
    * Returns the URL that will be called when the user starts
    * typing a few letter in a search field.
+   *
    * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
    * @param {string} property - The predicate of the criteria currently being edited
    * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
@@ -74,6 +75,7 @@ The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.co
 
   /**
    * Returns the label to display for a single autocomplete result.
+   *
    * @param {object} element - A single autocomplete result
    **/
   elementLabel: function(element) {
@@ -82,6 +84,7 @@ The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.co
 
   /**
    * Returns the URI to of a single autocomplete result.
+   *
    * @param {object} element - A single autocomplete result
    **/
   elementUri: function(element) {
@@ -101,5 +104,72 @@ The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.co
 
 ### list reference
 
+The `list` object must provide the functions documented below to populate select dropdowns.
+
+```javascript
+{
+
+/**
+ * This must return the URL that will be called to list the values to populate the dropdown.
+ *
+ * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
+ * @param {string} property - The predicate of the criteria currently being edited
+ * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
+ **/
+url : function(domain, property, range) {
+	console.log("Veuillez préciser le nom de la fonction pour l'option listUrl dans les parametre d'initalisation de Sparnatural. La liste des parametres envoyées a votre fonction est la suivante : domain, property, range" ) ;
+},
+
+/**
+ * Returns the path in the returned JSON structure where the list of entries should be read.
+ * This is typically the data structure itself, but can correspond to a subentry inside.
+ *
+ * @param {string} domain - The domain of the criteria currently being edited
+ * @param {string} property - The predicate of the criteria currently being edited
+ * @param {string} range - The range of the criteria currently being edited
+ * @param {object} data - The data structure returned from a list call
+ **/
+listLocation: function(domain, property, range, data) {
+	return data;
+},
+
+/**
+ * Returns the label to display for a single list entry; defaults to `element.label`.
+ *
+ * @param {object} element - A single list entry
+ **/
+elementLabel: function(element) {
+	return element.label;
+},
+
+/**
+ * Returns the URI for a single list entry; defaults to `element.uri`.
+ *
+ * @param {object} element - A single list entry
+ **/
+elementUri: function(element) {
+	return element.uri;
+}
+
+}
+```
 
 ### dates reference
+
+TODO...
+
+### onQueryUpdated reference
+
+The `onQueryUpdated` function is called everytime the query is modified :
+
+```javascript
+/**
+ * Callback notified each time the query is modified.
+ *
+ * @param {object} queryString - The SPARQL query string
+ * @param {object} queryJson - The query as a JSON data structure
+ **/
+onQueryUpdated : function (queryString, queryJson) {
+	console.log(queryString) ;
+}
+```
