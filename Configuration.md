@@ -44,33 +44,58 @@ $('#ui-search').Sparnatural({
 
 ### autocomplete reference
 
-The `autocomplete` object must provide the following functions :
+The `autocomplete` object must provide the functions documented below.
+The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.com/guide) so interested readers are invited to refer to Easyautocomplete documentation for more information.
 
 ```
 {
-	/**
-	 * This must return the URL that will be called when the user starts
-	 * typing a few letter in a search field.
-	 * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
-	 * @param {string} property - The predicate of the criteria currently being edited
-	 * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
-	 * @param {string} key - The letters that the user has typed in the search field.
-	 **/
-	url : function(domain, property, range, key) {
-		
-	},
-	listLocation: function(domain, property, range, data) {
-		return data;
-	},
-	elementLabel: function(element) {
-		return element.label;
-	},
-	elementUri: function(element) {
-		return element.uri;
-	},
-	enableMatch: function(domain, property, range) {
-		return false;
-	},
+  /**
+   * Returns the URL that will be called when the user starts
+   * typing a few letter in a search field.
+   * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
+   * @param {string} property - The predicate of the criteria currently being edited
+   * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
+   * @param {string} key - The letters that the user has typed in the search field.
+   **/
+  url : function(domain, property, range, key) { return null; },
+  
+  /**
+   * Returns the path in the returned JSON structure where the list of entries should be read.
+   * This is typically the data structure itself, but can correspond to a subentry inside.
+   *
+   * @param {string} domain - The domain of the criteria currently being edited
+   * @param {string} property - The predicate of the criteria currently being edited
+   * @param {string} range - The range of the criteria currently being edited
+   * @param {object} data - The data structure returned from an autocomplete call
+   **/
+  listLocation: function(domain, property, range, data) {
+    return data;
+  },
+
+  /**
+   * Returns the label to display for a single autocomplete result.
+   * @param {object} element - A single autocomplete result
+   **/
+  elementLabel: function(element) {
+    return element.label;
+  },
+
+  /**
+   * Returns the URI to of a single autocomplete result.
+   * @param {object} element - A single autocomplete result
+   **/
+  elementUri: function(element) {
+    return element.uri;
+  },
+
+  /**
+   * Whether the Easyautocomplete 'enableMatch' flag should be set; this should
+   * be useful only when loading the autocomplete results from a local file, leave to
+   * false otherwise.
+   **/
+  enableMatch: function(domain, property, range) {
+    return false;
+  }
 }
 ```
 
