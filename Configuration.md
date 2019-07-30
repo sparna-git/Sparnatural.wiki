@@ -20,8 +20,6 @@ $('#ui-search').Sparnatural({
 | Relative URL to the JSON configuration file specifying the classes and properties to be displayed. |
 | **language** | `en` |
 | Language code to use to display the labels of classes and properties from the configuration file. | 
-| **pathLanguages** | `config/lang/` |
-| Relative path to the directory where the static labels file can be found for translation. | 
 | **addDistinct** | `false` |
 | Whether the `DISTINCT` keyword should be inserted to the generated SPARQL query. | 
 | **typePredicate** | `c` |
@@ -40,6 +38,14 @@ $('#ui-search').Sparnatural({
 | A Javascript object providing the necessary functions for the date widget. See the [dates reference](#dates-reference) below. |
 | **onQueryUpdated** |  |
 | A Javascript `function(queryString, queryJson) { ... }` taking as a parameter the SPARQL query String and the SPARQL JSON data structure. See the [onQueryUpdated reference](#onQueryUpdated-reference) below| 
+
+
+### Deprecated parameters
+
+| Setting / Description | _Deprecated in..._ |
+| ----- | --------- |
+| pathLanguages | _deprecated in V2_ |
+| Relative path to the directory where the static labels file can be found for translation. | 
 
 
 ### autocomplete reference
