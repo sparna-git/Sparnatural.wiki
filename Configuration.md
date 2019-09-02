@@ -22,8 +22,10 @@ $('#ui-search').Sparnatural({
 | Language code to use to display the labels of classes and properties from the configuration file. | 
 | **addDistinct** | `false` |
 | Whether the `DISTINCT` keyword should be inserted to the generated SPARQL query. | 
-| **typePredicate** | `c` |
+| **typePredicate** | `rdf:type` |
 | The type predicate to use to generate the type criteria. Defaults to rdf:type, but could be changed to wdt:p31 for Wikidata integration. | 
+| **addObjectsTypeCriteria** | `true` |
+| Whether to include an additionnal `rdf:type` criteria for the object variables in each criteria, when no value is selected. This is usually the expected behavior, but in some edge situations this is not wanted, as when the referenced URI are not stored/described in the same triplestore. | 
 | **maxDepth** | `3` |
 | Maximum depth of the constructed query (number of inner 'Where' clauses). | 
 | **maxOr** | `3` |
@@ -55,56 +57,58 @@ The autocomplete feature relies on [Easyautocomplete](http://easyautocomplete.co
 
 ```javascript
 {
-  /**
-   * Returns the URL that will be called when the user starts
-   * typing a few letter in a search field.
-   *
-   * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
-   * @param {string} property - The predicate of the criteria currently being edited
-   * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
-   * @param {string} key - The letters that the user has typed in the search field.
-   **/
-  url : function(domain, property, range, key) { return null; },
-  
-  /**
-   * Returns the path in the returned JSON structure where the list of entries should be read.
-   * This is typically the data structure itself, but can correspond to a subentry inside.
-   *
-   * @param {string} domain - The domain of the criteria currently being edited
-   * @param {string} property - The predicate of the criteria currently being edited
-   * @param {string} range - The range of the criteria currently being edited
-   * @param {object} data - The data structure returned from an autocomplete call
-   **/
-  listLocation: function(domain, property, range, data) {
-    return data;
-  },
+	/**
+	 * This must return the URL that will be called when the user starts
+	 * typing a few letter in a search field.
+	 *
+	 * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
+	 * @param {string} property - The predicate of the criteria currently being edited
+	 * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
+	 * @param {string} key - The letters that the user has typed in the search field.
+	 **/
+	autocompleteUrl : function(domain, property, range, key) {
+		console.log("Veuillez préciser le nom de la fonction pour l'option autocompleteUrl dans les parametre d'initalisation de Sparnatural. La liste des parametres envoyées a votre fonction est la suivante : domain, property, range, key"  ) ;
+	},
 
-  /**
-   * Returns the label to display for a single autocomplete result.
-   *
-   * @param {object} element - A single autocomplete result
-   **/
-  elementLabel: function(element) {
-    return element.label;
-  },
+	/**
+   	 * Returns the path in the returned JSON structure where the list of entries should be read.
+   	 * This is typically the data structure itself, but can correspond to a subentry inside.
+   	 *
+	 * @param {string} domain - The domain of the criteria currently being edited
+	 * @param {string} property - The predicate of the criteria currently being edited
+	 * @param {string} range - The range of the criteria currently being edited
+	 * @param {object} data - The data structure returned from an autocomplete call
+   	 **/
+	listLocation: function(domain, property, range, data) {
+		return data;
+	},
 
-  /**
-   * Returns the URI to of a single autocomplete result.
-   *
-   * @param {object} element - A single autocomplete result
-   **/
-  elementUri: function(element) {
-    return element.uri;
-  },
+	/**
+   	 * Returns the label to display for a single autocomplete result; defaults to `element.label`.
+   	 *
+   	 * @param {object} element - A single autocomplete result
+   	 **/
+	elementLabel: function(element) {
+		return element.label;
+	},
 
-  /**
-   * Whether the Easyautocomplete 'enableMatch' flag should be set; this should
-   * be useful only when loading the autocomplete results from a local file, leave to
-   * false otherwise.
-   **/
-  enableMatch: function(domain, property, range) {
-    return false;
-  }
+	/**
+	 * Returns the URI to of a single autocomplete result; ; defaults to `element.uri`.
+	 *
+	 * @param {object} element - A single autocomplete result
+	 **/
+	elementUri: function(element) {
+		return element.uri;
+	},
+
+	/**
+	 * Whether the Easyautocomplete 'enableMatch' flag should be set; this should
+	 * be useful only when loading the autocomplete results from a local file, leave to
+	 * false otherwise.
+	 **/
+	enableMatch: function(domain, property, range) {
+		return false;
+	},
 }
 ```
 
@@ -115,54 +119,71 @@ The `list` object must provide the functions documented below to populate select
 ```javascript
 {
 
-/**
- * This must return the URL that will be called to list the values to populate the dropdown.
- *
- * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
- * @param {string} property - The predicate of the criteria currently being edited
- * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
- **/
-url : function(domain, property, range) {
-	console.log("Veuillez préciser le nom de la fonction pour l'option listUrl dans les parametre d'initalisation de Sparnatural. La liste des parametres envoyées a votre fonction est la suivante : domain, property, range" ) ;
-},
+	/**
+	 * This must return the URL that will be called to list the values to populate the dropdown.
+	 *
+	 * @param {string} domain - The domain of the criteria currently being edited, i.e. type of the triple subjects.
+	 * @param {string} property - The predicate of the criteria currently being edited
+	 * @param {string} range - The range of the criteria currently being edited, i.e. type of the triple objects. This is the class of the entities being searched for.
+	 **/
+	listUrl : function(domain, property, range) {
+		console.log("Veuillez préciser le nom de la fonction pour l'option listUrl dans les parametre d'initalisation de Sparnatural. La liste des parametres envoyées a votre fonction est la suivante : domain, property, range" ) ;
+	},
 
-/**
- * Returns the path in the returned JSON structure where the list of entries should be read.
- * This is typically the data structure itself, but can correspond to a subentry inside.
- *
- * @param {string} domain - The domain of the criteria currently being edited
- * @param {string} property - The predicate of the criteria currently being edited
- * @param {string} range - The range of the criteria currently being edited
- * @param {object} data - The data structure returned from a list call
- **/
-listLocation: function(domain, property, range, data) {
-	return data;
-},
+	/**
+   	 * Returns the path in the returned JSON structure where the list of entries should be read.
+   	 * This is typically the data structure itself, but can correspond to a subentry inside.
+   	 *
+	 * @param {string} domain - The domain of the criteria currently being edited
+	 * @param {string} property - The predicate of the criteria currently being edited
+	 * @param {string} range - The range of the criteria currently being edited
+	 * @param {object} data - The data structure returned from a list call
+   	 **/
+	listLocation: function(domain, property, range, data) {
+		return data;
+	},
 
-/**
- * Returns the label to display for a single list entry; defaults to `element.label`.
- *
- * @param {object} element - A single list entry
- **/
-elementLabel: function(element) {
-	return element.label;
-},
+	/**
+   	 * Returns the label to display for a single list entry; defaults to `element.label`.
+   	 *
+   	 * @param {object} element - A single list entry
+   	 **/
+	elementLabel: function(element) {
+		return element.label;
+	},
 
-/**
- * Returns the URI for a single list entry; defaults to `element.uri`.
- *
- * @param {object} element - A single list entry
- **/
-elementUri: function(element) {
-	return element.uri;
-}
-
+	/**
+   	 * Returns the URI for a single list entry; defaults to `element.uri`.
+   	 *
+   	 * @param {object} element - A single list entry
+   	 **/
+	elementUri: function(element) {
+		return element.uri;
+	}
 }
 ```
 
 ### dates reference
 
-TODO...
+```javascript
+{
+	datesUrl : function(domain, property, range, key) {
+		//
+	},
+	listLocation: function(domain, property, range, data) {
+		return data;
+	},
+	elementLabel: function(element) {
+		return element.label+' '+element.synonyms.join(' ');
+	},
+	elementStart: function(element) {
+		return element.start.year;
+	},
+	elementEnd: function(element) {
+		return element.stop.year;
+	}
+}
+```
 
 ### onQueryUpdated reference
 
