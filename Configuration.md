@@ -50,7 +50,8 @@ $('#ui-search').Sparnatural({
 | ----- | --------- |
 | pathLanguages | _deprecated in V2_ |
 | Relative path to the directory where the static labels file can be found for translation. | 
-
+| addObjectsTypeCriteria | _deprecated in V4_ |
+| Replaced by noTypeCriteriaForObjects that can take an array of values. | 
 
 ### autocomplete reference
 
