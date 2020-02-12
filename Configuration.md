@@ -35,7 +35,7 @@ $('#ui-search').Sparnatural({
 | **backgroundBaseColor** | `250,136,3` |
 | The base color to use as the background. This color should be given in the format 'R,G,B'. Transparency is applied to the base color to generate the color gradient. | 
 | **sparqlPrefixes** | `{}` |
-| A set of prefixes in the form `"foaf" : "http://xmlns.com/foaf/0.1/" to be added to the output SPARQL query.` | 
+| A set of prefixes in the form `"foaf" : "http://xmlns.com/foaf/0.1/"` to be added to the output SPARQL query. | 
 | **autocomplete** |  |
 | A Javascript object providing the necessary functions for the autocomplete widget. See the [autocomplete reference](#autocomplete-reference) below | 
 | **list** |  |
