@@ -2,18 +2,41 @@
 
 ### Constructor
 
-A typical integration in a web page looks like this :
 
 ```javascript
-
-var sparnatural;
-$( document ).ready(function($) { 
   sparnatural = $('#ui-search').Sparnatural({
   	config: 'config/spec-search.json',
   	language: "en"
   	// other parameters... see below
   }) ;
-}) ;
+```
+
+A typical integration in a web page looks like this :
+
+```javascript
+
+var sparnatural;
+      $( document ).ready(function($) {          
+
+        sparnatural = $('#ui-search').Sparnatural({
+          config: config,
+          language: 'fr',
+          maxDepth: 4,
+          addDistinct: true,
+          sendQueryOnFirstClassSelected: true,
+          backgroundBaseColor: '2,184,117',
+          autocomplete : null,
+          list : null,
+          defaultEndpoint : "http://dbpedia.org/sparql",
+          onQueryUpdated: function(queryString, queryJson) {
+            // ... here : query post-processing ...
+            // then : integration with YASQE and YASR
+            yasqe.setValue(queryString);
+            yasqe.query();
+          }
+        });
+
+      }) ;
 ```
 
 
