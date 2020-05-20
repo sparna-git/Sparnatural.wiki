@@ -49,6 +49,8 @@ var sparnatural;
 | Either a JSON object or a URL to the JSON configuration file that specifies the classes and properties to be displayed. |
 | **language** | `en` |
 | Language code to use to display the labels of classes and properties from the configuration file. | 
+| **defaultEndpoint** | null |
+| the URL of a SPARQL endpoint that will be used as the default target for the datasource queries provided in the configuration. If not specified, each datasource should indicate explicitely a SPARQL endpoint, or the `autocomplete` and `list` parameters must be provided for low-level datasource integration.| 
 | **addDistinct** | `false` |
 | Whether the `DISTINCT` keyword should be inserted to the generated SPARQL query. | 
 | **typePredicate** | `rdf:type` |
@@ -64,9 +66,9 @@ var sparnatural;
 | **sparqlPrefixes** | `{}` |
 | A set of prefixes in the form `"foaf" : "http://xmlns.com/foaf/0.1/"` to be added to the output SPARQL query. | 
 | **autocomplete** |  |
-| A Javascript object providing the necessary functions for the autocomplete widget. See the [autocomplete reference](#autocomplete-reference) below | 
+| A Javascript object providing the necessary functions for the autocomplete widget. If using SPARQL datasources to populate the widgets, this is optional. This provides a low-level hook to populate autocomplete fields. See the [autocomplete reference](#autocomplete-reference) below | 
 | **list** |  |
-| A Javascript object providing the necessary functions for the list widget. See the [list reference](#list-reference) below. | 
+| A Javascript object providing the necessary functions for the list widget. If using SPARQL datasources to populate the widgets, this is optional. This provides a low-level hook to populate list fields. See the [list reference](#list-reference) below. | 
 | **dates** |  |
 | A Javascript object providing the necessary functions for the date widget. See the [dates reference](#dates-reference) below. |
 | **onQueryUpdated** |  |
