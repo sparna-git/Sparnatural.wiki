@@ -4,7 +4,7 @@
 
 ```javascript
 $('#ui-search').Sparnatural({
-  	pathSpecSearch: 'config/spec-search.json',
+  	config: 'config/spec-search.json',
   	language: "en"
   	// other parameters... see below
 }) ;
@@ -16,16 +16,14 @@ $('#ui-search').Sparnatural({
 
 | Setting / Description | Default value if not set |
 | ----- | --------- |
-| **pathSpecSearch** | `config/spec-search.json` |
-| Relative URL to the JSON configuration file specifying the classes and properties to be displayed. |
+| **config** | `config/spec-search.json` |
+| Either a JSON object or a URL to the JSON configuration file that specifies the classes and properties to be displayed. |
 | **language** | `en` |
 | Language code to use to display the labels of classes and properties from the configuration file. | 
 | **addDistinct** | `false` |
 | Whether the `DISTINCT` keyword should be inserted to the generated SPARQL query. | 
 | **typePredicate** | `rdf:type` |
 | The type predicate to use to generate the type criteria. Defaults to rdf:type, but could be changed to wdt:p31 for Wikidata integration. | 
-| **noTypeCriteriaForObjects** | `false` |
-| Whether to disable the inclusion of an `rdf:type` criteria for the object variables in each criteria, when no value is selected. The default behavior is to always have the rdf:type criteria, but in some edge situations this is not wanted, as when the referenced URI are not stored/described in the same triplestore. This parameter can also take an array of class URI for which we don't want the type predicate to be added. | 
 | **sendQueryOnFirstClassSelected** | `false` |
 | Whether to emit the query when the very first class is selected, before the complete first criteria is complete, to select all the instances of this class. | 
 | **maxDepth** | `3` |
@@ -53,7 +51,9 @@ $('#ui-search').Sparnatural({
 | pathLanguages | _deprecated in V2_ |
 | Relative path to the directory where the static labels file can be found for translation. | 
 | addObjectsTypeCriteria | _deprecated in V4_ |
-| Replaced by noTypeCriteriaForObjects that can take an array of values. | 
+| Replaced by noTypeCriteriaForObjects that can take an array of values. |
+| **noTypeCriteriaForObjects** | _deprecated in V5_ |
+| Replaced by stating that a class is subClassOf sparnatural:LinkedDataClass in the config. |  
 
 ### autocomplete reference
 
