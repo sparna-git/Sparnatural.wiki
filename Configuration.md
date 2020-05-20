@@ -2,11 +2,17 @@
 
 ### Constructor
 
+A typical integration in a web page looks like this :
+
 ```javascript
-$('#ui-search').Sparnatural({
+
+var sparnatural;
+$( document ).ready(function($) { 
+  sparnatural = $('#ui-search').Sparnatural({
   	config: 'config/spec-search.json',
   	language: "en"
   	// other parameters... see below
+  }) ;
 }) ;
 ```
 
