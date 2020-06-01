@@ -1,11 +1,11 @@
 
-## Sparnatural JSON configuration
+# Sparnatural JSON configuration
 
 Sparnatural can be configured using a JSON(-LD) data structure. The data structure looks very much like [JSON-LD](https://www.w3.org/TR/json-ld/), but is really interpreted and parsed like a JSON, so stick with the JSON keys given below.
 
 Sparnatural can also be configured with an [[OWL-based configuration]] editable in [Protégé](https://protege.stanford.edu/). JSON configuration will look more familiar for programmers.
 
-## Structure of the JSON configuration
+# Structure of the JSON configuration
 
 The JSON configuration consists of :
 1. A fixed `@context` declaration
@@ -13,7 +13,7 @@ The JSON configuration consists of :
 1. A list of classes declaration
 1. A list of properties declaration
 
-## Minimal JSON configuration
+# Minimal JSON configuration
 
 A minimal JSON configuration for Sparnatural looks like the following example. It declares 1 class `foaf:Person` and a single property `foaf:knows` that has `foaf:Person` as its domain and range (a Person can know another Person). The config is stored in a `config` javascript variable that will be passed as a parameter to init Sparnatural.
 
@@ -79,11 +79,11 @@ var config =
     </script>
 ```
 
-## JSON @context
+# JSON @context
 
 Copy-paste the `@context` key given in the minimal example and do not modify it. Keep it like this for your own configuration.
 
-## Configuration URI
+# Configuration URI
 
 This part specifies a URI for your configuration, this is not used for reading/parsing the configuration, and is here only for compatibility with an OWL-base configuration. Just specify any URI here, and don't bother too much. You can use whatever URL Sparnatural will be inserted in, and append `/config` at the end :
 
@@ -95,21 +95,23 @@ This part specifies a URI for your configuration, this is not used for reading/p
 ```
 
 
-## Classes configuration
+# Classes configuration
 
 The configuration lists the types of entities that are searchable in Sparnatural. These types either map to real RDF resources, or are used to express search criterias on literal values.
 
 Each class is described with:
-1. a URI
+1. a URI (`@id`) and the 
 1. a label (or multiple multilingual labels)
 1. an icon (optional but recommended)
 1. a mapping to a SPARQL string (optional)
 
-### URI
+### URI (@id) and @type "Class"
 
 This is the URI of the class/type. It is either the URI of a class in the data graph to be queried, or a custom URI that is mapped to one or more other classes in the underlying data graph (using `sparqlString` key, see below).
 
 The URI of the class will be inserted in the generated SPARQL query, unless you have specified a `sparqlString` replacement.
+
+Always set `@type` to the value "Class".
 
 Typical class declaration corresponding to a known type URI:
 
@@ -182,31 +184,106 @@ The replacement is done at the string level, there is no syntax checking of the 
 1. Mapping to a class with an extra criteria separated by a `;`: `"sparqlString" : "<http://www.w3.org/2004/02/skos/core#Concept>; <http://www.w3.org/2004/02/skos/core#inScheme> <http://mysite.com/vocabulary/TypesOfArtwork>"`
 
 
-## Properties
+# Properties configuration
 
 Each property represents a possible connection between one or more classes declared in the configuration as its domain, and one or more classes of the configuration as its range.
 
 Similarly to classes, the URI of the property is inserted in the SPARQL query, unless you specify a replacement string (typically a property path) using `sparqlString`.
 
 A property is configured with:
-1. a URI
+1. a URI, and the type "ObjectProperty"
 1. a label (or multiple multilingual labels)
 1. a domain and a range 
 1. a mapping to a SPARQL property path (optional)
 1. a widget
-1. a datasource
+1. a datasource (for list and autocomplete widgets)
 1. other optional options
 
-### URI
+### URI (@id) and type "ObjectProperty"
+
+Declare your property with its URI in `@id`. Always give it the `@type` "ObjectProperty".
+
+```json
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/knows",
+      "@type" : "ObjectProperty"
+    }
+```
 
 ### Labels
 
+Just like classes, properties need to have labels, at least one, always associated to a language code:
+
+```
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/knows",
+      "@type" : "ObjectProperty",
+      "label": [
+        {"@value" : "knows","@language" : "en"},
+        {"@value" : "connait","@language" : "fr"}
+      ]
+    }
+```
+
 ### Domain and Range
+
+It is mandatory to specify the domain and range of each property, using the URI of classes from the configuration.
+
+```json
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/knows",
+      "@type" : "ObjectProperty",
+      "domain": "http://xmlns.com/foaf/0.1/Person",
+      "range": "http://xmlns.com/foaf/0.1/Person"
+    }
+```
+
+Domain and range can be specified with `unionOf` for properties that can connect multiple classes either as their domain or their range:
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#search",
+      "@type" : "ObjectProperty",
+      "domain": {
+        "@type" : "Class",
+        "unionOf" : {
+          "@list" : [ 
+            { "@id" : "http://dbpedia.org/ontology/Museum"},
+            { "@id" : "http://dbpedia.org/ontology/Person"},
+            { "@id" : "http://dbpedia.org/ontology/Artwork"}
+          ]
+        }
+      },
+      "range": "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#Search"
+    },
+```
 
 ### Widget
 
-### SPARQL String or equivalent property or property path
+Each property must declare its associated value selection widget in the `subPropertyOf` key. Allowed values are:
+  - `sparnatural:ListProperty`
+  - `sparnatural:AutocompleteProperty`
+  - `sparnatural:TimeProperty-Date`
+  - `sparnatural:TimeProperty-Year`
+  - `sparnatural:TimeProperty-Period` (forget this one)
+  - `sparnatural:SearchProperty`
+  - `sparnatural:NonSelectableProperty`
 
-### Datasource
+### Datasource for list and autocomplete widgets
+
+Lists and autocomplete widgets require a datasource to be set to populate respectively the list of values or proposed autocomplete values. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
+
+The SPARQL datasource configuration can be either:
+1. A reference to a pre-configured datasource;
+1. A reference to a pre-configured SPARQL query, plus a property URI to be injected in this query;
+1. An inline SPARQL query;
+1. A reference to a datasource configured in the JSON configuration (advanced);
+
+
+#### Reference to a preconfigured datasource
+
+#### Reference to a preconfigured SPARQL query + a property
+
+### SPARQL String or equivalent property or property path
 
 ### Literal properties
