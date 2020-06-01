@@ -109,6 +109,8 @@ Each class is described with:
 
 This is the URI of the class/type. It is either the URI of a class in the data graph to be queried, or a custom URI that is mapped to one or more other classes in the underlying data graph (using `sparqlString` key, see below).
 
+The URI of the class will be inserted in the generated SPARQL query, unless you have specified a `sparqlString` replacement.
+
 Typical class declaration corresponding to a known type URI:
 
 ```
@@ -123,7 +125,7 @@ Typical class declaration mapped to other classes in the data:
 
 ```
     {
-      "@id" : "http://mysite.com/coll-page-with-sparnatural/onto#ArtworkType",
+      "@id" : "http://mysite.com/cool-page-with-sparnatural/onto#ArtworkType",
       "@type" : "Class",
       "sparqlString" : "<http://www.w3.org/2004/02/skos/core#Concept>; skos:inScheme <http://mysite.com/vocabulary/TypesOfArtwork>"
       ...
@@ -134,10 +136,50 @@ Typical class declaration mapped to other classes in the data:
 
 ### Labels
 
+A class needs to be associated to labels, at least one, in the language you expect it to be displayed; each label must be associated to a language code:
+
+```
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/Person",
+      ...
+      "label": [
+        {"@value" : "Person","@language" : "en"},
+        {"@value" : "Personne","@language" : "fr"}
+      ]
+      ...
+    }
+```
+
 ### Icon or Font Awesome icon
 
-### SPARQL String or equivalent class
+One of the cool thing of Sparnatural is the ability to associate an icon to each class displayed. Icon is optional and if not provided, a blank placeholder is used instead. You can provide an icon either using an image or using a [FontAwesome](https://fontawesome.com/) icon code, which is highly recommended.
 
+Simply use the key "faIcon" and provide the code of the FA icon to be used, like `fas fa-user` for a user, or `fas fa-building` for a building:
+
+```
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/Person",
+      ...
+      "faIcon":  "fas fa-user"
+    },
+```
+
+This requires that you integrate FontAwesome in the page where Sparnatural will be inserted, which is a matter of including a CSS in your page:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.9.0/css/all.min.css" />
+```
+
+See the [FontAwesome documentation](https://fontawesome.com/how-to-use/on-the-web/setup/hosting-font-awesome-yourself) for more information.
+
+
+### SPARQL String
+
+When generating the SPARQL query, Sparnatural inserts the URI of the class in the configuration, unless you specify a replacement ̀`sparqlString` that will be inserted _as is_ instead of the URI in the SPARQL query.
+
+The replacement is done at the string level, there is no syntax checking of the generated query, so you need to make sure the provided replacement string does not violate the syntax. Typical values you can use are:
+1. Mapping to a single class URI, giving the class URI **between angle brackets**: `"sparqlString" : "<http://xmlns.com/foaf/0.1/Person>"`
+1. Mapping to a class with an extra criteria separated by a `;`: `"sparqlString" : "<http://www.w3.org/2004/02/skos/core#Concept>; <http://www.w3.org/2004/02/skos/core#inScheme> <http://mysite.com/vocabulary/TypesOfArtwork>"`
 
 
 ## Properties
@@ -151,5 +193,7 @@ Typical class declaration mapped to other classes in the data:
 ### Widget
 
 ### SPARQL String or equivalent property or property path
+
+### Datasource
 
 ### Literal properties
