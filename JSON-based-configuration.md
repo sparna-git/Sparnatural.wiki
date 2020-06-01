@@ -184,6 +184,19 @@ The replacement is done at the string level, there is no syntax checking of the 
 
 ## Properties
 
+Each property represents a possible connection between one or more classes declared in the configuration as its domain, and one or more classes of the configuration as its range.
+
+Similarly to classes, the URI of the property is inserted in the SPARQL query, unless you specify a replacement string (typically a property path) using `sparqlString`.
+
+A property is configured with:
+1. a URI
+1. a label (or multiple multilingual labels)
+1. a domain and a range 
+1. a mapping to a SPARQL property path (optional)
+1. a widget
+1. a datasource
+1. other optional options
+
 ### URI
 
 ### Labels
