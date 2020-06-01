@@ -79,14 +79,32 @@ var config =
     </script>
 ```
 
-
-
 ## JSON @context
 
 Copy-paste the `@context` key given in the minimal example and do not modify it. Keep it like this for your own configuration.
 
 ## Classes configuration
 
-## Properties
-```
+### URI
 
+### Labels
+
+### Icon or Font Awesome icon
+
+### SPARQL String or equivalent class
+
+
+
+## Properties
+
+### URI
+
+### Labels
+
+### Domain and Range
+
+### Widget
+
+### SPARQL String or equivalent property or property path
+
+### Literal properties
