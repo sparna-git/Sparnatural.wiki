@@ -292,16 +292,11 @@ The SPARQL datasource configuration can be either:
 #### Reference to a preconfigured datasource
 
 Sparnatural defines preconfigured datasource identifiers that can be used directly:
-1. datasources:list_URI_alpha
-1. datasources:list_URI_count
-1. datasources:list_rdfslabel_alpha
-1. datasources:list_rdfslabel_count
-1. datasources:list_skospreflabel_alpha
-1. datasources:list_skospreflabel_count
-1. datasources:list_foafname_alpha
-1. datasources:list_foafname_count
-1. datasources:list_dctermstitle_alpha
-1. datasources:list_dctermstitle_count
+1. `datasources:list_URI_alpha` and `datasources:list_URI_count`
+1. `datasources:list_rdfslabel_alpha` and `datasources:list_rdfslabel_count`
+1. `datasources:list_skospreflabel_alpha` and `datasources:list_skospreflabel_count`
+1. `datasources:list_foafname_alpha` and `datasources:list_foafname_count`
+1. `datasources:list_dctermstitle_alpha` and `datasources:list_dctermstitle_count`
 
 e.g.:
 
@@ -312,7 +307,6 @@ e.g.:
       "datasource": "datasources:list_rdfslabel_count"
     }
 ```
-
 
 #### Reference to a preconfigured SPARQL query + a property
 
