@@ -199,7 +199,7 @@ A property is configured with:
 1. a datasource (for list and autocomplete widgets)
 1. other optional options
 
-### URI (@id) and type "ObjectProperty"
+### URI (@id) and type "ObjectProperty"
 
 Declare your property with its URI in `@id`. Always give it the `@type` "ObjectProperty".
 
@@ -210,7 +210,7 @@ Declare your property with its URI in `@id`. Always give it the `@type` "ObjectP
     }
 ```
 
-### Labels
+### Labels
 
 Just like classes, properties need to have labels, at least one, always associated to a language code:
 
@@ -269,9 +269,18 @@ Each property must declare its associated value selection widget in the `subProp
   - `sparnatural:SearchProperty`
   - `sparnatural:NonSelectableProperty`
 
+```json
+    {
+      "@id" : "http://xmlns.com/foaf/0.1/knows",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:ListProperty"
+    }
+```
+
+
 ### Datasource for list and autocomplete widgets
 
-Lists and autocomplete widgets require a datasource to be set to populate respectively the list of values or proposed autocomplete values. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
+Lists and autocomplete widgets require a `datasource` key to populate respectively the list of values or proposed autocomplete values. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
 
 The SPARQL datasource configuration can be either:
 1. A reference to a pre-configured datasource;
@@ -281,6 +290,29 @@ The SPARQL datasource configuration can be either:
 
 
 #### Reference to a preconfigured datasource
+
+Sparnatural defines preconfigured datasource identifiers that can be used directly:
+1. datasources:list_URI_alpha
+1. datasources:list_URI_count
+1. datasources:list_rdfslabel_alpha
+1. datasources:list_rdfslabel_count
+1. datasources:list_skospreflabel_alpha
+1. datasources:list_skospreflabel_count
+1. datasources:list_foafname_alpha
+1. datasources:list_foafname_count
+1. datasources:list_dctermstitle_alpha
+1. datasources:list_dctermstitle_count
+
+e.g.:
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
+      ...
+      "datasource": "datasources:list_rdfslabel_count"
+    }
+```
+
 
 #### Reference to a preconfigured SPARQL query + a property
 
