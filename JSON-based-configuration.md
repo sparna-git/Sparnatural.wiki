@@ -182,7 +182,7 @@ The replacement is done at the string level, there is no syntax checking of the 
 1. Mapping to a class with an extra criteria separated by a `;`: `"sparqlString" : "<http://www.w3.org/2004/02/skos/core#Concept>; <http://www.w3.org/2004/02/skos/core#inScheme> <http://mysite.com/vocabulary/TypesOfArtwork>"`
 
 
-## Properties
+## Properties
 
 Each property represents a possible connection between one or more classes declared in the configuration as its domain, and one or more classes of the configuration as its range.
 
