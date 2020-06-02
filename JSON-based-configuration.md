@@ -424,6 +424,30 @@ e.g. to populate a list with `rdfs:label`s fetched from DBPedia:
 Cool, isn't it ?
 
 
-### SPARQL String or equivalent property or property path
+### SPARQL String (equivalent property pat)
+
+When generating the SPARQL query, Sparnatural inserts the URI of the property given in the configuration, unless you specify a replacement ̀`sparqlString` that will be inserted as is instead of the URI in the SPARQL query.
+
+The replacement is done at the string level, there is no syntax checking of the generated query, so you need to make sure the provided replacement string does not violate the syntax.
+
+A typical use-case for this is to provide inverse links to the user that are not explicit in the data graph, corresponding to an inverse property path in SPARQL, e.g. if the data contains `foaf:member` from Group to Person, but you want to show an inverse `memberOf` link to the user from Person to Group:
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo/onto#memberOf",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:ListProperty",
+      "label": [
+        {"@value" : "member of","@language" : "en"},
+        {"@value" : "membre de","@language" : "fr"}
+      ],
+      "domain": "http://xmlns.com/foaf/0.1/Person",
+      "range": "http://xmlns.com/foaf/0.1/Group",
+      "datasource": "datasources:list_foafname_alpha",
+      "sparqlString": "^<http://xmlns.com/foaf/0.1/member>"
+    }
+```
 
 ### Literal properties
+
+TODO
