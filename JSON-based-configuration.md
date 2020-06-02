@@ -71,7 +71,8 @@ var config =
         {"@value" : "connait","@language" : "fr"}
       ],
       "domain": "http://xmlns.com/foaf/0.1/Person",
-      "range": "http://xmlns.com/foaf/0.1/Person"
+      "range": "http://xmlns.com/foaf/0.1/Person",
+      "datasource": "datasources:list_foafname_alpha"
     }
   ]
 }
@@ -285,8 +286,8 @@ Lists and autocomplete widgets require a `datasource` key to populate respective
 The SPARQL datasource configuration can be either:
 1. A reference to a pre-configured datasource;
 1. A reference to a pre-configured SPARQL query, plus a property URI to be injected in this query;
-1. An inline SPARQL query;
-1. A reference to a datasource configured in the JSON configuration (advanced);
+1. Your own SPARQL query;
+1. A reference to your own datasource configured in the JSON configuration (advanced);
 
 #### Preconfigured datasources for a ListProperty
 
@@ -337,6 +338,69 @@ e.g.:
 
 
 #### Reference to a preconfigured SPARQL query + a property
+
+If the preconfigured datasources do not fit the data model to be queried, you have the ability to refer to the same SPARQL queries used by these datasources, but adjust the property to be searched or used as a label. To do so, the `datasource` key should hold:
+1. a `queryTemplate` reference to one of the preconfigured SPARQL query template, namely:
+  1. `datasources:query_list_label_alpha`
+  1. `datasources:query_list_label_count`
+  1. `datasources:query_search_label_strstarts`
+  1. `datasources:query_search_label_bifcontains`
+1. a `labelProperty` or `labelPath` specifying either the full URI of the labelling property to use or a SPARQL property path (using angle brackets) to use.
+
+e.g. to create a list widget based on `schema:name` ordered by count :
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
+      ...
+      "datasource": {
+        "queryTemplate" : "datasources:query_list_label_count",
+        "labelProperty" : "http://schema.org/name"
+      } 
+    }
+```
+
+#### Your own SPARQL query
+
+You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, provide a `queryString` key to your `datasource` object, holding the SPARQL query that should be used to populate the list/autocomplete.
+
+In this SPARQL query, the following replacements will happen:
+- `$domain`, if present, will be replaced by the URI of the domain class;
+- `$range`, if present, will be replaced by the URI of the range class;
+- `$property`, if present, will be replaced by the URI of the property;
+- `$lang`, if present, will be replaced by the language Sparnatural is configured with;
+- `$key`, if present, will be replaced by the searched key for autocomplete fields;
+
+Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
+
+
+e.g. to create a list widget based on `schema:name` and ordered by reverse-alphabetical :
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
+      ...
+      "datasource": {
+        "queryString" : `
+SELECT DISTINCT ?uri ?label
+WHERE {
+    ?domain a $domain .
+    ?domain $property ?uri .
+    ?uri <http://schema.org/label> ?label .
+    FILTER(lang(?label) = "" || lang(?label) = $lang)
+}
+ORDER BY DESC(?label)
+`
+      } 
+    }
+```
+
+#### Reference to your own datasource
+
+TODO / Advanced.
+
+#### Specifying the SPARQL service
+
 
 ### SPARQL String or equivalent property or property path
 
