@@ -399,7 +399,29 @@ ORDER BY DESC(?label)
 
 TODO / Advanced.
 
-#### Specifying the SPARQL service
+#### Specifying the SPARQL service of a datasource
+
+By default, a SPARQL datasource will be executed against the SPARQL endpoint given in the `defaultEndpoint` property of [Sparnatural configuration](Configuration).
+
+It is however possible to indicate a different SPARQL endpoint to which the query should be sent, by using the `sparqlEndpointUrl` key on the datasource object.
+
+This is not possible for preconfigured datasources that are always executed on the default endpoint.
+
+e.g. to populate a list with `rdfs:label`s fetched from DBPedia:
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
+      ...
+      "datasource": {
+        "queryTemplate" : "datasources:query_list_rdfslabel_count",
+        "labelProperty" : "http://www.w3.org/2000/01/rdf-schema#label",
+        "sparqlEndpointUrl" : "http://dbpedia.org/sparql"
+      } 
+    }
+```
+
+Cool, isn't it ?
 
 
 ### SPARQL String or equivalent property or property path
