@@ -280,7 +280,7 @@ Each property must declare its associated value selection widget in the `subProp
 
 ### Datasource for list and autocomplete widgets
 
-Lists and autocomplete widgets require a `datasource` key to populate respectively the list of values or proposed autocomplete values. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
+Lists and autocomplete widgets require a `datasource` key to populate respectively the list of values or the values proposed by autocompletion. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
 
 The SPARQL datasource configuration can be either:
 1. A reference to a pre-configured datasource;
@@ -288,15 +288,17 @@ The SPARQL datasource configuration can be either:
 1. An inline SPARQL query;
 1. A reference to a datasource configured in the JSON configuration (advanced);
 
+#### Preconfigured datasources for a ListProperty
 
-#### Reference to a preconfigured datasource
-
-Sparnatural defines preconfigured datasource identifiers that can be used directly:
+The preconfigured datasource identifiers for a ListProperty are :
 1. `datasources:list_URI_alpha` and `datasources:list_URI_count`
 1. `datasources:list_rdfslabel_alpha` and `datasources:list_rdfslabel_count`
 1. `datasources:list_skospreflabel_alpha` and `datasources:list_skospreflabel_count`
 1. `datasources:list_foafname_alpha` and `datasources:list_foafname_count`
 1. `datasources:list_dctermstitle_alpha` and `datasources:list_dctermstitle_count`
+
+Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title` or the URI of the entity (which is the default behavior). Every datasource comes in 2 flavors : either with an alphabetical ordering, or a descending count ordering.
+
 
 e.g.:
 
@@ -307,6 +309,32 @@ e.g.:
       "datasource": "datasources:list_rdfslabel_count"
     }
 ```
+
+#### Preconfigured datasources for an AutocompleteProperty
+
+The preconfigured datasource identifiers for an AutocompleteProperty are :
+1. `datasources:search_rdfslabel_strstarts`
+1. `datasources:search_foafname_strstarts`
+1. `datasources:search_dctermstitle_strstarts`
+1. `datasources:search_skospreflabel_strstarts`
+1. `datasources:search_URI_contains`
+1. `datasources:search_rdfslabel_bifcontains`
+
+
+
+Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title` or the URI of the entity (which is the default behavior).
+
+
+e.g.:
+
+```
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
+      ...
+      "datasource": "datasources:search_rdfslabel_strstarts"
+    }
+```
+
 
 #### Reference to a preconfigured SPARQL query + a property
 
