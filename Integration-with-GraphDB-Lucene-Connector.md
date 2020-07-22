@@ -17,6 +17,8 @@ Refer to the [GraphDB Lucene Connector documentation](http://graphdb.ontotext.co
 
 ## Example: create an index on SKOS Concepts in French
 
+### Create individual fields
+
 1. In GraphDB Workbench go to "Setup > Connectors", and create a new Lucene Connector;
 2. Set its name to `ConceptIndex`
 3. In field languages enter `fr`
@@ -37,6 +39,8 @@ Refer to the [GraphDB Lucene Connector documentation](http://graphdb.ontotext.co
 8. `skos:scopeNote` if needed
 9. `skos:example` if needed
 
+### Create catch-all field
+
 Then we need to create a new field `text` that will aggregate the content of every other fields. To do that declare a new "virtual field" named `text/prefLabel` to indicate that the content or field `prefLabel` should be copied in field `text` (refer to the parts about [copy-fields](http://graphdb.ontotext.com/documentation/free/lucene-graphdb-connector.html#copy-fields) combined with [multiple property paths](http://graphdb.ontotext.com/documentation/free/lucene-graphdb-connector.html#multiple-property-chains-per-field) per fields for details):
 1. Create new Field named `text/prefLabel`
 2. In property path, enter `@prefLabel`; this must correspond to the name of one of the fields created earlier, so if you chose different names, adjust accordingly;
@@ -51,7 +55,83 @@ Here is how this part looks like:
 
 ![](https://github.com/sparna-git/Sparnatural/raw/master/documentation/graphdb-lucene-02.png)
 
+### Test a SPARQL query
+
+Test a SPARQL search like the following :
+
+```
+PREFIX : <http://www.ontotext.com/connectors/lucene#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?uri ?label ?snippetField ?snippet WHERE  {
+    ?search a <http://www.ontotext.com/connectors/lucene/instance#ConceptIndex> .
+    # replace with a string to search. Also try with different fields, e.g. "altLabel:foo" or "text:foo" or with no field at all e.g. "foo"
+    ?search :query "prefLabel:foo" .
+    ?search :entities ?uri .
+    ?uri :snippets _:s .
+    _:s :snippetField ?snippetField ;
+        :snippetText ?snippet .
+    ?uri skos:prefLabel ?prefLabel . FILTER(lang(?prefLabel) = $lang)
+```
 
 ## Feeding an autocomplete field with SPARQL using GraphDB Lucene Connector
+
+The principle is the following:
+1. Set a custom SPARQL query string to the autocomplete field definition, using special `:query` operators to query the index;
+2. Add a "*" after the search key to search for the beginning of words;
+2. Query the catch-all field, so `text` in our case;
+3. Generate a `label` variable by concatenating the skos:prefLabel predicate of the entity with its snippet from the search results
+
+Here is an example query:
+
+```
+PREFIX : <http://www.ontotext.com/connectors/lucene#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?uri ?label WHERE  {
+    ?search a <http://www.ontotext.com/connectors/lucene/instance#ConceptIndex> .
+    # Replace 'foo' with a test query, but keep the final "*" character
+    ?search :query "text:foo*" .
+    ?search :entities ?uri .
+    ?uri :snippets _:s .
+    _:s :snippetField ?snippetField ;
+        :snippetText ?snippet .
+    # get the skos:prefLabel predicate of the concept in the proper language
+    ?uri skos:prefLabel ?prefLabel . FILTER(lang(?prefLabel) = "fr")
+    # generate a "label" to display in autocomplete result, by concatenating skos:prefLabel, line break, and snippet in small font
+    BIND(CONCAT(STR(?prefLabel), '<br /><small>', ?snippet ,'</small>') AS ?label)
+}
+```
+
+And here is a query integrated in a [JSON-LD configuration of Sparnatural](JSON-based configuration). Note how it uses the placeholders `$domain`, `$range`, `$property`, `$key` and `$lang` that gets replaced at query time with actual values:
+
+```json
+    {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#type-decouverte",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:AutocompleteProperty",
+      "label": [
+        {"@value" : "discovery type","@language" : "en"},
+        {"@value" : "type de découverte","@language" : "fr"}
+      ],
+      "domain": "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#Site",
+      "range": "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#Concept",
+      "sparqlString": "<http://www.cidoc-crm.org/cidoc-crm/P2_has_type>",
+      "datasource": { 
+        "queryString": "\
+PREFIX : <http://www.ontotext.com/connectors/lucene#>\
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\
+SELECT DISTINCT ?uri ?label WHERE  {\
+    ?something a $domain .\
+    ?something $property ?uri .\
+    ?search a <http://www.ontotext.com/connectors/lucene/instance#ConceptIndex> .\
+    ?search :query \"text:$key*\" .\
+    ?search :entities ?uri .\
+    ?uri :snippets _:s .\
+    _:s :snippetField ?snippetField ;\
+        :snippetText ?snippet .\
+    ?uri skos:prefLabel ?prefLabel . FILTER(lang(?prefLabel) = $lang)\
+    BIND(CONCAT(STR(?prefLabel), '<br /><small>', ?snippet ,'</small>') AS ?label)\
+}"
+      }
+```
 
 ## Integration with SPARQL query generation
