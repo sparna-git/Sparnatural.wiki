@@ -364,6 +364,8 @@ e.g. to create a list widget based on `schema:name` ordered by count :
 
 You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, provide a `queryString` key to your `datasource` object, holding the SPARQL query that should be used to populate the list/autocomplete.
 
+**The SPARQL query MUST return 2 variables : `?uri` and `?label`, populated anyway you like.**
+
 In this SPARQL query, the following replacements will happen:
 - `$domain`, if present, will be replaced by the URI of the domain class;
 - `$range`, if present, will be replaced by the URI of the range class;
