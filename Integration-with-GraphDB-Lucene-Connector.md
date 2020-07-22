@@ -136,3 +136,8 @@ SELECT DISTINCT ?uri ?label WHERE  {\
 ```
 
 ## Integration with SPARQL query generation
+
+You can configure Sparnatural to query the full-text index. To do so:
+1. Create a class in Sparnatural configuration that _has the URI of the index_ as its URI, e.g. `http://www.ontotext.com/connectors/lucene/instance#ConceptIndex`. Create this class as a `subClassOf http://www.w3.org/2000/01/rdf-schema#Literal`
+2. Create properties that correspond to the _fields_ in the index. The property URIs _must end with the index field name, after the last "#" or last "/"_. e.g. `http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery` will query the field `discovery`
+3. Set the property as subPropertyOf `sparnatural:GraphDBSearchProperty`
