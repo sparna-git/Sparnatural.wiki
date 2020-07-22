@@ -388,7 +388,7 @@ SELECT DISTINCT ?uri ?label
 WHERE {
     ?domain a $domain .
     ?domain $property ?uri .
-    ?uri <http://schema.org/label> ?label .
+    ?uri <http://schema.org/name> ?label .
     FILTER(lang(?label) = "" || lang(?label) = $lang)
 }
 ORDER BY DESC(?label)
