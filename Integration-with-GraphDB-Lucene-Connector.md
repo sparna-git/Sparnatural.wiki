@@ -76,10 +76,11 @@ SELECT DISTINCT ?uri ?label ?snippetField ?snippet WHERE  {
 ## Feeding an autocomplete field with SPARQL using GraphDB Lucene Connector
 
 The principle is the following:
-1. Set a custom SPARQL query string to the autocomplete field definition, using special `:query` operators to query the index;
-2. Add a "*" after the search key to search for the beginning of words;
-2. Query the catch-all field, so `text` in our case;
-3. Generate a `label` variable by concatenating the skos:prefLabel predicate of the entity with its snippet from the search results
+1. As stated in the [Sparnatural configuration documentation for your own queries](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration#your-own-sparql-query), the SPARQL query MUST return 2 variables : `?uri` and `?label`;
+2. Set a custom SPARQL query string to the autocomplete field definition, using special `:query` operators to query the index;
+3. Add a "*" after the search key to search for the beginning of words;
+4. Query the catch-all field, so `text` in our case;
+5. Generate a `label` variable by concatenating the skos:prefLabel predicate of the entity with its snippet from the search results
 
 Here is an example query:
 
