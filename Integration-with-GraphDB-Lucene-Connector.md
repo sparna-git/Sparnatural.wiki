@@ -137,7 +137,60 @@ SELECT DISTINCT ?uri ?label WHERE  {\
 
 ## Integration with SPARQL query generation
 
-You can configure Sparnatural to query the full-text index. To do so:
-1. Create a class in Sparnatural configuration that _has the URI of the index_ as its URI, e.g. `http://www.ontotext.com/connectors/lucene/instance#ConceptIndex`. Create this class as a `subClassOf http://www.w3.org/2000/01/rdf-schema#Literal`
-2. Create properties that correspond to the _fields_ in the index. The property URIs _must end with the index field name, after the last "#" or last "/"_. e.g. `http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery` will query the field `discovery`
-3. Set the property as subPropertyOf `sparnatural:GraphDBSearchProperty`
+You can configure Sparnatural to generate SPARQL queries that will query the full-text index. To do so:
+1. Create a class in Sparnatural configuration **with the URI of index**, e.g. `http://www.ontotext.com/connectors/lucene/instance#ConceptIndex`. Create this class as a `subClassOf http://www.w3.org/2000/01/rdf-schema#Literal`, and give it a label like "Full-text Search...";
+2. Create properties that correspond to the **fields in the index**. The property URIs _must end with the index field name, after the last "#" or last "/"_. e.g. `http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery` will query the field `discovery`
+3. Set the property as `subPropertyOf sparnatural:GraphDBSearchProperty`; this parameter indicates to Sparnatural that the query to generate must use the GraphDB syntax and not the usual FILTER syntax;
+4. Create multiple properties for each index field, so that the user can choose which field to query.
+
+Here is an example configuration with 2 properties configured to query fields `commune` and `discovery`, and a third property named "all fields" / "tous les champs" to query the catch-all field:
+```
+    {
+      "@id" : "http://www.ontotext.com/connectors/lucene/instance#SiteIndex",
+      "@type" : "Class",
+      "subClassOf" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+      "label": [
+        {"@value" : "Full-text search...","@language" : "en"},
+        {"@value" : "Recherche plein-texte...","@language" : "fr"}
+      ],
+      "faIcon":  "fad fa-search"
+    },
+...
+     {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#commune",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:GraphDBSearchProperty",
+      "label": [
+        {"@value" : "city","@language" : "en"},
+        {"@value" : "commune","@language" : "fr"}
+      ],
+      "domain": "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#Site",
+      "range": "http://www.ontotext.com/connectors/lucene/instance#SiteIndex"
+    },
+     {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:GraphDBSearchProperty",
+      "label": [
+        {"@value" : "discovery","@language" : "en"},
+        {"@value" : "type de découverte","@language" : "fr"}
+      ],
+      "domain": "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#Site",
+      "range": "http://www.ontotext.com/connectors/lucene/instance#SiteIndex"
+    },
+     {
+      "@id" : "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#text",
+      "@type" : "ObjectProperty",
+      "subPropertyOf" : "sparnatural:GraphDBSearchProperty",
+      "label": [
+        {"@value" : "any field","@language" : "en"},
+        {"@value" : "tous les champs","@language" : "fr"}
+      ],
+      "domain": "http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto#Site",
+      "range": "http://www.ontotext.com/connectors/lucene/instance#SiteIndex"
+    },
+```
+
+Which will give the following end-user behavior:
+
+![](https://github.com/sparna-git/Sparnatural/raw/master/documentation/graphdb-lucene-03.png)
