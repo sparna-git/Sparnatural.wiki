@@ -14,6 +14,7 @@ Refer to the [GraphDB Lucene Connector documentation](http://graphdb.ontotext.co
     - but also the literal of _related entities_ in the graph, such as the name of the place where an event took place, the name of the author of a work, the labels of subject concepts, etc.
     - Each of these properties or path will go in a separate field in the index;
 3. Create a "catchAll" field named `text` that will concatenate every other field in a single one;
+4. Set a custom _language_ and _Analyzer_ if you need to have language-related indexing such as accent-folding in French;
 
 ## Example: create an index on SKOS Concepts in French
 
@@ -55,6 +56,11 @@ Here is how this part looks like:
 
 ![](https://github.com/sparna-git/Sparnatural/raw/master/documentation/graphdb-lucene-02.png)
 
+### Set language and Analyzer
+
+- In the `Languages` field, set the value `fr`
+- In the `Analyzer` field enter the value for the Lucene French Analyzer `org.apache.lucene.analysis.fr.FrenchAnalyzer`. If you don't do that the search will be accent-sensitive (e.g. a search on "metal" will not match "métal");
+
 ### Test a SPARQL query
 
 Test a SPARQL search like the following :
@@ -73,7 +79,7 @@ SELECT DISTINCT ?uri ?label ?snippetField ?snippet WHERE  {
     ?uri skos:prefLabel ?prefLabel . FILTER(lang(?prefLabel) = $lang)
 ```
 
-## Feeding an autocomplete field with SPARQL using GraphDB Lucene Connector
+## Feeding an autocomplete field in Sparnatural with SPARQL using GraphDB Lucene Connector
 
 The principle is the following:
 1. As stated in the [Sparnatural configuration documentation for your own queries](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration#your-own-sparql-query), the SPARQL query MUST return 2 variables : `?uri` and `?label`;
