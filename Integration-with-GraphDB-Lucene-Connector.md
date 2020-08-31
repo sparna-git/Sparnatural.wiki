@@ -39,7 +39,7 @@ Refer to the [GraphDB Lucene Connector documentation](http://graphdb.ontotext.co
 8. `skos:scopeNote` if needed
 9. `skos:example` if needed
 
-### Create catch-all field
+### Create catch-all field
 
 Then we need to create a new field `text` that will aggregate the content of every other fields. To do that declare a new "virtual field" named `text/prefLabel` to indicate that the content or field `prefLabel` should be copied in field `text` (refer to the parts about [copy-fields](http://graphdb.ontotext.com/documentation/free/lucene-graphdb-connector.html#copy-fields) combined with [multiple property paths](http://graphdb.ontotext.com/documentation/free/lucene-graphdb-connector.html#multiple-property-chains-per-field) per fields for details):
 1. Create new Field named `text/prefLabel`
