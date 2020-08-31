@@ -1,5 +1,6 @@
 
 - [[Configuration]] - Reference page for configuration properties
+  - A special kind of configuration is the [[Integration with GraphDB Lucene Connector]]
 - [[JSON-based configuration]] - Reference page for the JSON-based configuration
 - [[OWL-based configuration]] - Reference page and how-to for the OWL-based configuration
 - [[Sparnatural configuration and datasources ontologies]] - Reference page that documents Sparnatural configuration ontologies 
