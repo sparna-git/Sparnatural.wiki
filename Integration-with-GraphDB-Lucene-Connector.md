@@ -69,6 +69,7 @@ Test a SPARQL search like the following :
 PREFIX : <http://www.ontotext.com/connectors/lucene#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?uri ?label ?snippetField ?snippet WHERE  {
+    # replace "ConceptIndex" with the name of the index at the end of this URI
     ?search a <http://www.ontotext.com/connectors/lucene/instance#ConceptIndex> .
     # replace with a string to search. Also try with different fields, e.g. "altLabel:foo" or "text:foo" or with no field at all e.g. "foo"
     ?search :query "prefLabel:foo" .
@@ -94,6 +95,7 @@ Here is an example query:
 PREFIX : <http://www.ontotext.com/connectors/lucene#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?uri ?label WHERE  {
+    # replace "ConceptIndex" with the name of the index at the end of this URI
     ?search a <http://www.ontotext.com/connectors/lucene/instance#ConceptIndex> .
     # Replace 'foo' with a test query, but keep the final "*" character
     ?search :query "text:foo*" .
@@ -145,7 +147,7 @@ SELECT DISTINCT ?uri ?label WHERE  {\
 
 You can configure Sparnatural to generate SPARQL queries that will query the full-text index. To do so:
 1. Create a class in Sparnatural configuration **with the URI of index**, e.g. `http://www.ontotext.com/connectors/lucene/instance#ConceptIndex`. Create this class as a `subClassOf http://www.w3.org/2000/01/rdf-schema#Literal`, and give it a label like "Full-text Search...";
-2. Create properties that correspond to the **fields in the index**. The property URIs _must end with the index field name, after the last "#" or last "/"_. e.g. `http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery` will query the field `discovery`
+2. Create properties that correspond to the **fields in the index**. The property URIs **must end with the index field name, after the last "#" or last "/"**. e.g. `http://labs.sparna.fr/sparnatural-demo-graphdb-openarchaeo/onto/search#discovery` will query the field `discovery`
 3. Set the property as `subPropertyOf sparnatural:GraphDBSearchProperty`; this parameter indicates to Sparnatural that the query to generate must use the GraphDB syntax and not the usual FILTER syntax;
 4. Create multiple properties for each index field, so that the user can choose which field to query.
 
