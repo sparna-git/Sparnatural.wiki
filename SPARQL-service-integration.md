@@ -1,5 +1,7 @@
 ## SPARQL service integration
 
+** This page is deprecated **
+
 As Sparnatural generates SPARQL queries to be executed against a SPARQL service, it seems natural to be able to use this same SPARQL service as a data source for autocomplete and list components. 
 
 Have a look at the [DBPedia integration demo](blob/master/sparnatural-demo-dbpedia/index.html#L92) for an example on how to do this.
