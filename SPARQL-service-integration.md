@@ -1,6 +1,6 @@
 ## SPARQL service integration
 
-** This page is deprecated **
+**This page is deprecated**
 
 As Sparnatural generates SPARQL queries to be executed against a SPARQL service, it seems natural to be able to use this same SPARQL service as a data source for autocomplete and list components. 
 
@@ -62,7 +62,7 @@ list : {
 ```
 
 
-### Build the SPARQL queries
+### Build the SPARQL queries
 
 Now you need to write the functions `sparqlListUrl` and `sparqlAutocompleteUrl` to generate a SPARQL URL call :
 
