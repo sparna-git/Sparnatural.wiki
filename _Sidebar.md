@@ -1,2 +1,2 @@
-| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home) | [![fr-FR](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/fr.png)](https://github.com/JustArchiNET/ArchiSteamFarm/wiki/Home-fr-FR) |
+| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.png)](https://github.com/sparna-git/Sparnatural/wiki/Home) | [![fr-FR](https://github.com/sparna-git/Sparnatural/wiki/Home-fr-FR) |
 | ----- | ----- |
