@@ -8,5 +8,5 @@
 
 ***
 
-| [![en-US](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/us.svg)](https://github.com/sparna-git/Sparnatural/wiki/Home) | [![fr-FR](https://raw.githubusercontent.com/hjnilsson/country-flags/master/png100px/fr.svg)](https://github.com/sparna-git/Sparnatural/wiki/Home-fr-FR) |
+| [![en-US](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/US.png)](https://github.com/sparna-git/Sparnatural/wiki/Home) | [![fr-FR](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/FR.png)](https://github.com/sparna-git/Sparnatural/wiki/Home-fr-FR) |
 | ----- | ----- |
