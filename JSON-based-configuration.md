@@ -297,8 +297,9 @@ The preconfigured datasource identifiers for a ListProperty are :
 1. `datasources:list_skospreflabel_alpha` and `datasources:list_skospreflabel_count`
 1. `datasources:list_foafname_alpha` and `datasources:list_foafname_count`
 1. `datasources:list_dctermstitle_alpha` and `datasources:list_dctermstitle_count`
+1. `datasources:list_schemaname_alpha` and `datasources:list_schemaname_count`
 
-Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title` or the URI of the entity (which is the default behavior). Every datasource comes in 2 flavors : either with an alphabetical ordering, or a descending count ordering.
+Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). Every datasource comes in 2 flavors : either with an alphabetical ordering, or a descending count ordering.
 
 
 e.g.:
@@ -314,16 +315,26 @@ e.g.:
 #### Preconfigured datasources for an AutocompleteProperty
 
 The preconfigured datasource identifiers for an AutocompleteProperty are :
-1. `datasources:search_rdfslabel_strstarts`
-1. `datasources:search_foafname_strstarts`
-1. `datasources:search_dctermstitle_strstarts`
-1. `datasources:search_skospreflabel_strstarts`
 1. `datasources:search_URI_contains`
+1. `datasources:search_rdfslabel_strstarts`
+1. `datasources:search_rdfslabel_contains`
 1. `datasources:search_rdfslabel_bifcontains`
+1. `datasources:search_foafname_strstarts`
+1. `datasources:search_foafname_contains`
+1. `datasources:search_foafname_bifcontains`
+1. `datasources:search_dctermstitle_strstarts`
+1. `datasources:search_dctermstitle_contains`
+1. `datasources:search_dctermstitle_bifcontains`
+1. `datasources:search_skospreflabel_strstarts`
+1. `datasources:search_skospreflabel_contains`
+1. `datasources:search_skospreflabel_bifcontains`
+1. `datasources:search_schemaname_strstarts`
+1. `datasources:search_schemaname_contains`
+1. `datasources:search_schemaname_bifcontains`
 
 
 
-Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title` or the URI of the entity (which is the default behavior).
+Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior).
 
 
 e.g.:
@@ -347,7 +358,7 @@ If the preconfigured datasources do not fit the data model to be queried, you ha
   1. `datasources:query_search_label_bifcontains`
 1. a `labelProperty` or `labelPath` specifying either the full URI of the labelling property to use or a SPARQL property path (using angle brackets) to use.
 
-e.g. to create a list widget based on `schema:name` ordered by count :
+e.g. to create a list widget based on `http://foo.bar/label` ordered by count :
 
 ```
     {
@@ -355,7 +366,7 @@ e.g. to create a list widget based on `schema:name` ordered by count :
       ...
       "datasource": {
         "queryTemplate" : "datasources:query_list_label_count",
-        "labelProperty" : "http://schema.org/name"
+        "labelProperty" : "http://foo.bar/label"
       } 
     }
 ```
@@ -376,7 +387,7 @@ In this SPARQL query, the following replacements will happen:
 Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
 
 
-e.g. to create a list widget based on `schema:name` and ordered by reverse-alphabetical :
+e.g. to create a list widget based on `http://foo.bar/label` and ordered by reverse-alphabetical :
 
 ```
     {
@@ -388,7 +399,7 @@ SELECT DISTINCT ?uri ?label
 WHERE {
     ?domain a $domain .
     ?domain $property ?uri .
-    ?uri <http://schema.org/name> ?label .
+    ?uri <http://foo.bar/label> ?label .
     FILTER(lang(?label) = "" || lang(?label) = $lang)
 }
 ORDER BY DESC(?label)
@@ -428,7 +439,7 @@ Cool, isn't it ?
 
 ### SPARQL String (equivalent property pat)
 
-When generating the SPARQL query, Sparnatural inserts the URI of the property given in the configuration, unless you specify a replacement ̀`sparqlString` that will be inserted as is instead of the URI in the SPARQL query.
+When generating the SPARQL query, Sparnatural inserts the URI of the property given in the configuration, unless you specify a replacement `sparqlString` that will be inserted as is instead of the URI in the SPARQL query.
 
 The replacement is done at the string level, there is no syntax checking of the generated query, so you need to make sure the provided replacement string does not violate the syntax.
 
