@@ -1,5 +1,7 @@
 # Internal Components
 
+**!!! This is outdated !!!**
+
 What are the comcepts in this code ? We have defined components to construct the GUI.
 Here is how the components relate together.
 
