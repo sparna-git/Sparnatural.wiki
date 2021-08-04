@@ -384,7 +384,7 @@ In this SPARQL query, the following replacements will happen:
 - `$lang`, if present, will be replaced by the language Sparnatural is configured with;
 - `$key`, if present, will be replaced by the searched key for autocomplete fields;
 
-Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
+Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
 
 
 e.g. to create a list widget based on `http://foo.bar/label` and ordered by reverse-alphabetical :
