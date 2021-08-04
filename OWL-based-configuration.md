@@ -23,3 +23,22 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
 5. Publish your configuration; if it is not on the same server as the page in which Sparnatural is inserted, it must be [CORS-enabled](https://enable-cors.org/); an easy way to do this is to host it in a Github repository or Gist;
 6. Provide the URL to your configuration ontology in Sparnatural configuration. For a file hosted on Github, this must be the "raw" link to the file, that is the link returning the turtle file, e.g. https://raw.githubusercontent.com/sparna-git/Sparnatural/master/demos/sparnatural-demo-semapps/sparnatural-config-semapps-meetup.ttl
 
+# Reference for classes and properties of a Sparnatural configuration
+
+## Namespaces
+
+| Prefix | Namespaces |
+| ------ | ---------- |
+| core   | http://data.sparna.fr/ontologies/sparnatural-config-core# |
+| ds     | http://data.sparna.fr/ontologies/sparnatural-config-datasources# |
+
+## Classes reference
+
+| Annotation / Axiom | Label | Card. | Description |
+| ------------------ | ----- | ----- | ----------- |
+| `rdfs:subClassOf` [`core:SparnaturalClass`](http://data.sparna.fr/ontologies/sparnatural-config-core#SparnaturalClass) | subclass | 1..1 | Each class in the configuration must be declared subclass of core:SparnaturalClass |
+| `rdfs:label` | class label | 1..* | The display label of the class in Sparnatural class selection lists. Each label can be associated to a language code. Sparnatural will choose the appropriate label depending on its language config parameter. Sparnatural defaults to a label with no language if no label in configured language can be found. |
+| [`core:faIcon`](http://data.sparna.fr/ontologies/sparnatural-config-core#faIcon) | fontawesome icon code | 0..1 | The code of a Font Awesome icon to be displayed next to the class label, e.g. `fas fa-user` or `fad fa-male`. If you use this, don't specify `core:icon` or `core:highlightedIcon` |
+| [`core:icon`](http://data.sparna.fr/ontologies/sparnatural-config-core#icon) | icon image URL | 0..1 | URL of a normal (black) icon to be displayed next to the class label. |
+| [`core:highlightedIcon`](http://data.sparna.fr/ontologies/sparnatural-config-core#highlightedIcon) | highlighted icon image URL | 0..1 | URL of a highlighted (white) icon to be displayed next to the class label, when hovered. |
+
