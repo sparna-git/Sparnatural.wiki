@@ -19,7 +19,7 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
 1. Create a new ontology in Protégé;
 2. Import the 2 Sparnatural configuration in from your ontology;
 3. Specify your configuration;
-4. Save your ontology **in Turtle** (this is mandatory);
+4. Save your ontology preferably in Turtle, or in RDF/XML, but NOT in an OWL-specific serialisation (such as OWL/XML);
 5. Publish your configuration; if it is not on the same server as the page in which Sparnatural is inserted, it must be [CORS-enabled](https://enable-cors.org/); an easy way to do this is to host it in a Github repository or Gist;
 6. Provide the URL to your configuration ontology in Sparnatural configuration. For a file hosted on Github, this must be the "raw" link to the file, that is the link returning the turtle file, e.g. https://raw.githubusercontent.com/sparna-git/Sparnatural/master/demos/sparnatural-demo-semapps/sparnatural-config-semapps-meetup.ttl
 
