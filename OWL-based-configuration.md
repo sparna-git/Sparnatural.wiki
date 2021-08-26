@@ -14,14 +14,29 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
 1. A core configuration ontology at http://data.sparna.fr/ontologies/sparnatural-config-core
 2. A datasource configuration ontology at http://data.sparna.fr/ontologies/sparnatural-config-datasources
 
-# How to define and publish your own configuration ?
+# How to define and test your own configuration ?
 
 1. Create a new ontology in Protégé;
-2. Import the 2 Sparnatural configuration in from your ontology;
+2. Import the 2 Sparnatural configuration in your ontology;
 3. Specify your configuration;
 4. Save your ontology preferably in Turtle, or in RDF/XML, but NOT in an OWL-specific serialisation (such as OWL/XML);
-5. Publish your configuration; if it is not on the same server as the page in which Sparnatural is inserted, it must be [CORS-enabled](https://enable-cors.org/); an easy way to do this is to host it in a Github repository or Gist;
-6. Provide the URL to your configuration ontology in Sparnatural configuration. For a file hosted on Github, this must be the "raw" link to the file, that is the link returning the turtle file, e.g. https://raw.githubusercontent.com/sparna-git/Sparnatural/master/demos/sparnatural-demo-semapps/sparnatural-config-semapps-meetup.ttl
+5. To test your configuration locally, provide the relative path to the configuration file in Sparnatural Javascript initialization, and make sure your browser is CORS-enabled for local files.
+    1. To make Firefox CORS-enables for local files :
+        1. Open Firefox
+        1. Type "about:config" in the address bar
+        1. Accept security warning
+        1. Search for the config **security.fileuri.strict_origin_policy**
+        1. Set this config to "false"
+    1. To make Chrome / Chromium CORS-enabled for local files :
+        1. Close Chrome
+        2. Open a command-line or a terminal
+        3. Run chrome with the flag "**--security.fileuri.strict_origin_policy**", e.g. on Ubuntu Linux "chromium --security.fileuri.strict_origin_policy"
+
+# How to publish your configuration
+
+1. If your configuration is hosted on the same server as the Sparnatural component, there is nothing special to do, just put the configuration ontology in a file typically in the same folder as the HTML page in which Sparnatural is used.
+2. If the configuration is not on the same server as the page in which Sparnatural is inserted, it must be [CORS-enabled](https://enable-cors.org/); an easy way to do this is to host it in a Github repository or Gist;
+3. Provide the URL to your configuration ontology in Sparnatural configuration. For a file hosted on Github, this must be the "raw" link to the file, that is the link returning the turtle file, e.g. https://raw.githubusercontent.com/sparna-git/Sparnatural/master/demos/sparnatural-demo-semapps/sparnatural-config-semapps-meetup.ttl
 
 # Reference for classes and properties of a Sparnatural configuration
 
