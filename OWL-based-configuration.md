@@ -30,7 +30,7 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
     1. To make Chrome / Chromium CORS-enabled for local files :
         1. Close Chrome
         2. Open a command-line or a terminal
-        3. Run chrome with the flag "**--security.fileuri.strict_origin_policy**", e.g. on Ubuntu Linux "chromium --security.fileuri.strict_origin_policy"
+        3. Run chrome with the flag "**--allow-file-access-from-files**", e.g. on Ubuntu Linux "chromium --allow-file-access-from-files"
 
 # How to publish your configuration
 
