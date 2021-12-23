@@ -2,29 +2,33 @@
 
 ### Constructor
 
-
+```html
+  <div id="sparnatural-container"></div>
+```
+and then
 ```javascript
-  sparnatural = $('#ui-search').Sparnatural({
-  	config: 'config/spec-search.json',
-  	language: "en"
-  	// other parameters... see below
-  }) ;
+ sparnatural = document.getElementById('sparnatural-container').Sparnatural({
+   // reference to OWL or JSON configuration
+   config: "sparnatural-config.ttl",
+   language: "en",
+   // other parameters... see below
+ });
 ```
 
 A typical integration in a web page looks like this :
 
 ```javascript
 
-var sparnatural;
+      var sparnatural;
       $( document ).ready(function($) {          
 
-        sparnatural = $('#ui-search').Sparnatural({
-          config: config,
-          language: 'fr',
-          maxDepth: 4,
+        sparnatural = document.getElementById('sparnatural-container').Sparnatural({
+          config: "sparnatural-config.ttl",
+          language: "en",
+          maxDepth: 4,                                                                        
           addDistinct: true,
           sendQueryOnFirstClassSelected: true,
-          backgroundBaseColor: '2,184,117',
+          backgroundBaseColor: '29,224,153',
           autocomplete : null,
           list : null,
           defaultEndpoint : "http://dbpedia.org/sparql",
@@ -35,7 +39,6 @@ var sparnatural;
             yasqe.query();
           }
         });
-
       }) ;
 ```
 
