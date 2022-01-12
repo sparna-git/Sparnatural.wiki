@@ -80,7 +80,7 @@ If the preconfigured datasources do not fit the data model to be queried, you ha
 
 For example to create a new custom datasource that will use `dc:title` as the label, and use an alphabetical ordering, do the following:
 
-[[screencast-protege-custom-datasource-1.gif|Screenshot Protégé custom datasource]]
+[[/images/screencast-protege-custom-datasource-1.gif|Screenshot Protégé custom datasource]]
 
 ### Queries without range / queries with range
 
