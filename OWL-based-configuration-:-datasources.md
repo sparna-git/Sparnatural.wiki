@@ -1,8 +1,8 @@
 # Datasources
 
-## Principle
+## Datasources basics
 
-Lists and autocomplete properties in Sparnatural require a [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) annotation to populate respectively the list of values or the values proposed by autocompletion. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
+As indicated in the [[OWL-based configuration]] reference, lists and autocomplete properties in Sparnatural require a [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) annotation to populate respectively the list of values or the values proposed by autocompletion. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
 
 The datasource annotation configuration can be either:
 
@@ -11,10 +11,14 @@ The datasource annotation configuration can be either:
 1. Your own SPARQL query;
 1. A reference to your own datasource configured in the configuration (advanced);
 
-## Preconfigured datasources for a ListProperty
+## Preconfigured datasources
+
+### Preconfigured datasources for a ListProperty
 
 
-Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either with an alphabetical ordering, an alphabetical ordering plus the count shown in parenthesis, or a descending count ordering
+Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either with an alphabetical ordering, an alphabetical ordering plus the count shown in parenthesis, or a descending count ordering.
+
+Use one of these datasources if your RDF data relies on one of these properties.
 
 The preconfigured datasource identifiers for a ListProperty are :
 
@@ -27,5 +31,73 @@ The preconfigured datasource identifiers for a ListProperty are :
 
 You can find these identifiers in Protégé when you create the `ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) annotation under the tabs "Entity IRI", then "Individuals" :
 
+[[/images/protege-screenshot-datasources-1.png|Screenshot Protégé datasources]]
+
+### Preconfigured datasources for an AutocompleteProperty
+
+Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either searching by the beginning of the value with `strstarts()`, anywhere in the value with `contains()` or using Virtuoso-specific `bif:contains()` function. Additionnally, a search datasource can search on the URI using the `contains()` function, which is the default behavior.
+
+The preconfigured datasource identifiers for an AutocompleteProperty are :
+1. `datasources:search_URI_contains`
+1. `datasources:search_rdfslabel_strstarts`
+1. `datasources:search_rdfslabel_contains`
+1. `datasources:search_rdfslabel_bifcontains`
+1. `datasources:search_foafname_strstarts`
+1. `datasources:search_foafname_contains`
+1. `datasources:search_foafname_bifcontains`
+1. `datasources:search_dctermstitle_strstarts`
+1. `datasources:search_dctermstitle_contains`
+1. `datasources:search_dctermstitle_bifcontains`
+1. `datasources:search_skospreflabel_strstarts`
+1. `datasources:search_skospreflabel_contains`
+1. `datasources:search_skospreflabel_bifcontains`
+1. `datasources:search_schemaname_strstarts`
+1. `datasources:search_schemaname_contains`
+1. `datasources:search_schemaname_bifcontains`
+
+Similarly to list datasources, you find these under the "Entity IRI" > "Individuals" tab of Protégé when you edit the `ds:datasource` annotation :
+
+[[/images/protege-screenshot-datasources-2.png|Screenshot Protégé datasources]]
 
 
+## Preconfigured SPARQL query with another property
+
+### How-to create your own datasource with an existing SPARQL query but using another property
+
+If the preconfigured datasources do not fit the data model to be queried, you have the ability to refer to the same SPARQL queries used by these datasources, but adjust the property to be searched or used as a label. To do so, you need to create a new individual in Protégé, of type `SparqlDatasource`, and provide 2 information:
+1. in the "Object property assertion" field of Protégé, a `queryTemplate` reference to one of the preconfigured SPARQL query template, namely:
+  1. `datasources:query_list_label_alpha`
+  1. `datasources:query_list_label_count`
+  1. `datasources:query_list_label_alpha_with_count`
+  1. `datasources:query_list_label_with_range_alpha`
+  1. `datasources:query_list_label_with_range_count`
+  1. `datasources:query_list_label_with_range_alpha_with_count`
+  1. `datasources:query_search_label_strstarts`
+  1. `datasources:query_search_label_bifcontains`
+1. And one of those 2 Annotations (in the "Annotations" section of Protégé) :
+  1. `ds:labelProperty` with the IRI of the label property to use
+  1. `ds:labelPath` with the SPARQL property path to use (using angle brackets, no prefixes) to fetch the label of entities. In particular this allows to deal with situations where the labels are reified as separate entities.
+
+For example to create a new custom datasource that will use `dc:title` as the label, and use an alphabetical ordering, do the following:
+
+[[screencast-protege-custom-datasource-1.gif|Screenshot Protégé custom datasource]]
+
+### Queries without range / queries with range
+
+
+
+## Your own SPARQL query
+
+
+You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, attach a `ds:queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
+
+**The SPARQL query MUST return 2 variables : `?uri` and `?label`, populated anyway you like.**
+
+In this SPARQL query, the following replacements will happen:
+- `$domain`, if present, will be replaced by the URI of the domain class;
+- `$range`, if present, will be replaced by the URI of the range class;
+- `$property`, if present, will be replaced by the URI of the property;
+- `$lang`, if present, will be replaced by the language Sparnatural is configured with;
+- `$key`, if present, will be replaced by the searched key for autocomplete fields;
+
+Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
