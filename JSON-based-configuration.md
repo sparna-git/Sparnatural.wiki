@@ -291,15 +291,16 @@ The SPARQL datasource configuration can be either:
 
 #### Preconfigured datasources for a ListProperty
 
+
+Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either with an alphabetical ordering, an alphabetical ordering plus the count shown in parenthesis, or a descending count ordering
+
 The preconfigured datasource identifiers for a ListProperty are :
 1. `datasources:list_URI_alpha` and `datasources:list_URI_count`
-1. `datasources:list_rdfslabel_alpha` and `datasources:list_rdfslabel_count`
-1. `datasources:list_skospreflabel_alpha` and `datasources:list_skospreflabel_count`
-1. `datasources:list_foafname_alpha` and `datasources:list_foafname_count`
-1. `datasources:list_dctermstitle_alpha` and `datasources:list_dctermstitle_count`
-1. `datasources:list_schemaname_alpha` and `datasources:list_schemaname_count`
-
-Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). Every datasource comes in 2 flavors : either with an alphabetical ordering, or a descending count ordering.
+1. `datasources:list_rdfslabel_alpha` and `datasources:list_rdfslabel_count` and `datasources:list_rdfslabel_alpha_with_count`
+1. `datasources:list_skospreflabel_alpha` and `datasources:list_skospreflabel_count` and `datasources:list_skospreflabel_alpha_with_count`
+1. `datasources:list_foafname_alpha` and `datasources:list_foafname_count` and `datasources:list_foafname_alpha_with_count`
+1. `datasources:list_dctermstitle_alpha` and `datasources:list_dctermstitle_count` and `datasources:list_dctermstitle_alpha_with_count`
+1. `datasources:list_schemaname_alpha` and `datasources:list_schemaname_count` and `datasources:list_schemaname_alpha_with_count`
 
 
 e.g.:
@@ -313,6 +314,8 @@ e.g.:
 ```
 
 #### Preconfigured datasources for an AutocompleteProperty
+
+Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either searching by the beginning of the value with `strstarts`, anywhere in the value with `contains` or using Virtuoso-specific `bif:contains` function. Additionnally, a search datasource can search on the URI using the `contains` function, which is the default behavior.
 
 The preconfigured datasource identifiers for an AutocompleteProperty are :
 1. `datasources:search_URI_contains`
@@ -333,10 +336,6 @@ The preconfigured datasource identifiers for an AutocompleteProperty are :
 1. `datasources:search_schemaname_bifcontains`
 
 
-
-Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior).
-
-
 e.g.:
 
 ```
@@ -354,6 +353,7 @@ If the preconfigured datasources do not fit the data model to be queried, you ha
 1. a `queryTemplate` reference to one of the preconfigured SPARQL query template, namely:
   1. `datasources:query_list_label_alpha`
   1. `datasources:query_list_label_count`
+  1. `datasources:query_list_label_alpha_with_count`
   1. `datasources:query_search_label_strstarts`
   1. `datasources:query_search_label_bifcontains`
 1. a `labelProperty` or `labelPath` specifying either the full URI of the labelling property to use or a SPARQL property path (using angle brackets) to use.
@@ -437,7 +437,7 @@ e.g. to populate a list with `rdfs:label`s fetched from DBPedia:
 Cool, isn't it ?
 
 
-### SPARQL String (equivalent property pat)
+### SPARQL String (equivalent property path)
 
 When generating the SPARQL query, Sparnatural inserts the URI of the property given in the configuration, unless you specify a replacement `sparqlString` that will be inserted as is instead of the URI in the SPARQL query.
 
