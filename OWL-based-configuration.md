@@ -18,9 +18,12 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
 
 1. Create a new ontology in Protégé;
 2. Import the 2 Sparnatural configuration in your ontology;
-3. Specify your configuration;
+3. Specify your configuration (see below);
 4. Save your ontology preferably in Turtle, or in RDF/XML, but NOT in an OWL-specific serialisation (such as OWL/XML);
-5. To test your configuration locally, provide the relative path to the configuration file in Sparnatural Javascript initialization, and make sure your browser is CORS-enabled for local files.
+5. Configure a test HTML page where Sparnatural is installed (you can clone [one the demo page of the sparnatural.eu website](https://github.com/sparna-git/sparnatural.eu)) and change the URL of the SPARQL service to be queried, and the path to your configuration file.
+     1. You can test with a local GraphDB repository by providing the URL of the repository : http://localhost:7200/repositories/{repositoryName}
+     1. If necessary (may not be mandatory for latest GraphDB version), make sure GraphDB is CORS-enabled and is launched with the flag **graphdb.workbench.cors.enable** (see the [GraphDB documentation page](https://graphdb.ontotext.com/documentation/standard/workbench-user-interface.html))
+6. To test your configuration locally, provide the relative path to the configuration file in Sparnatural Javascript initialization, and make sure your browser is CORS-enabled for local files.
     1. To make Firefox CORS-enables for local files :
         1. Open Firefox
         1. Type "about:config" in the address bar
@@ -31,9 +34,6 @@ Sparnatural comes with 2 ontologies that need to be imported (through `owl:impor
         1. Close Chrome
         2. Open a command-line or a terminal
         3. Run chrome with the flag "**--allow-file-access-from-files**", e.g. on Ubuntu Linux "chromium --allow-file-access-from-files"
-6. Configure a test HTML page where Sparnatural is installed (you can clone [one the demo page of the sparnatural.eu website](https://github.com/sparna-git/sparnatural.eu)) and change the URL of the SPARQL service to be queried, and the path to your configuration file.
-     1. You can test with a local GraphDB repository by providing the URL of the repository : http://localhost:7200/repositories/{repositoryName}
-     1. If necessary (may not be mandatory for latest GraphDB version), make sure GraphDB is CORS-enabled and is launched with the flag **graphdb.workbench.cors.enable** (see the [GraphDB documentation page](https://graphdb.ontotext.com/documentation/standard/workbench-user-interface.html))
 
 # How to publish your configuration
 
