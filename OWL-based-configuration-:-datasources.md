@@ -9,7 +9,8 @@ The datasource annotation configuration can be either:
 1. A reference to a pre-configured datasource;
 1. A reference to a pre-configured SPARQL query, plus a property URI to be injected in this query;
 1. Your own SPARQL query;
-1. A reference to your own datasource configured in the configuration (advanced);
+
+These 3 solutions are described below.
 
 ## Preconfigured datasources
 
@@ -65,18 +66,20 @@ Similarly to list datasources, you find these under the "Entity IRI" > "Individu
 ### How-to create your own datasource with an existing SPARQL query but using another property
 
 If the preconfigured datasources do not fit the data model to be queried, you have the ability to refer to the same SPARQL queries used by these datasources, but adjust the property to be searched or used as a label. To do so, you need to create a new individual in Protégé, of type `SparqlDatasource`, and provide 2 information:
+
+
 1. in the "Object property assertion" field of Protégé, a `queryTemplate` reference to one of the preconfigured SPARQL query template, namely:
-  1. [`datasources:query_list_label_alpha`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha)
-  1. [`datasources:query_list_label_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_count)
-  1. [`datasources:query_list_label_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha_with_count)
-  1. [`datasources:query_list_label_with_range_alpha`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_alpha)
-  1. [`datasources:query_list_label_with_range_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_count)
-  1. [`datasources:query_list_label_with_range_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_alpha_with_count)
-  1. [`datasources:query_search_label_strstarts`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_strstarts)
-  1. [`datasources:query_search_label_bifcontains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_bifcontains)
-1. And one of those 2 Annotations (in the "Annotations" section of Protégé) :
-  1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelProperty) with the IRI of the label property to use
-  1. [`datasources:labelPath`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelPath) with the SPARQL property path to use (using angle brackets, no prefixes) to fetch the label of entities. In particular this allows to deal with situations where the labels are reified as separate entities.
+   1. [`datasources:query_list_label_alpha`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha)
+   1. [`datasources:query_list_label_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_count)
+   1. [`datasources:query_list_label_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha_with_count)
+   1. [`datasources:query_list_label_with_range_alpha`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_alpha)
+   1. [`datasources:query_list_label_with_range_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_count)
+   1. [`datasources:query_list_label_with_range_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_alpha_with_count)
+   1. [`datasources:query_search_label_strstarts`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_strstarts)
+   1. [`datasources:query_search_label_bifcontains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_bifcontains)
+1. And one of those 2 Annotations (in the "Annotations" section of Protégé):
+   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelProperty) with the IRI of the label property to use
+   1. [`datasources:labelPath`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelPath) with the SPARQL property path to use (using angle brackets, no prefixes) to fetch the label of entities. In particular this allows to deal with situations where the labels are reified as separate entities.
 
 For example to create a new custom datasource that will use `dc:title` as the label, and use an alphabetical ordering, do the following:
 
@@ -84,20 +87,23 @@ For example to create a new custom datasource that will use `dc:title` as the la
 
 ### Queries without range / queries with range
 
+The provided queries to populate the lists do **not** use the range of the value as a criteria in the query. In other words, all the values of the given property in the given domain are returned, independantly of their type.
+This is usually sufficient and more performant but this can be a problem if the same property in the same domain can refer to entities of different type in the Sparnatural configuration. For example "Document > creator > Person or Organization".
+To use the range as a criteria in the query and filter the list based on the type of the value, create a datasource based on a query including "..._with_range_..." in its identifier. This will garantee that only values of the selected type will appear in the list.
 
 
 ## Your own SPARQL query
 
 
-You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, attach a `ds:queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
+You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, attach a `queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
 
 **The SPARQL query MUST return 2 variables : `?uri` and `?label`, populated anyway you like.**
 
 In this SPARQL query, the following replacements will happen:
-- `$domain`, if present, will be replaced by the URI of the domain class;
-- `$range`, if present, will be replaced by the URI of the range class;
-- `$property`, if present, will be replaced by the URI of the property;
-- `$lang`, if present, will be replaced by the language Sparnatural is configured with;
-- `$key`, if present, will be replaced by the searched key for autocomplete fields;
+- **`$domain`**, if present, will be replaced by the URI of the domain class;
+- **`$range`**, if present, will be replaced by the URI of the range class;
+- **`$property`**, if present, will be replaced by the URI of the property;
+- **`$lang`**, if present, will be replaced by the language Sparnatural is configured with;
+- **`$key`**, if present, will be replaced by the searched key for autocomplete fields;
 
 Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
