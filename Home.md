@@ -3,7 +3,6 @@
   - [[JSON-based configuration]] - Reference page for the JSON-based configuration
   - [[OWL-based configuration]] - Reference page and how-to for the OWL-based configuration
   - [[OWL-based configuration : datasources]] - Reference page and how-to to configure the datasources on properties or classes
-  - [[Sparnatural configuration and datasources ontologies]] - Reference page that documents Sparnatural configuration ontologies
   - [[Integration with GraphDB Lucene Connector]] - Special configuration to interact with a GraphDB Lucene index 
 - Integration in webpages :
   - [[Javascript integration]] - Reference page for Javascript integration and parameters
