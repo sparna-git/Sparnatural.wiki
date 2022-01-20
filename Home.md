@@ -7,7 +7,7 @@
 - Integration in webpages :
   - [[Javascript integration]] - Reference page for Javascript integration and parameters
   - [[Querying a password protected SPARQL endpoint]]
-  - [[SPARQL service integration]] - *deprecated* How to fetch autocomplete results and list contents from a SPARQL endpoint
+  - [[SPARQL service integration]] - */!\ deprecated* How to fetch autocomplete results and list contents from a SPARQL endpoint
 - Developers :
   - [[Developing and Compiling]] - How to make modifications to the source code in a development environment and recompile Sparnatural
-  - [[Internal]] - Internal code structure documentation
+  - [[Internal]] - */!\ deprecated* Internal code structure documentation
