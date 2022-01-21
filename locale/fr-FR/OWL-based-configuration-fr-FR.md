@@ -1,3 +1,5 @@
+# Configurer Sparnatural en OWL
+
 Sparnatural can be configured using an OWL file edited in [Protégé](http://protege.stanford.edu) and saved in Turtle.
 
 Sparnatural can also be configured with an [[JSON-based configuration]], but OWL-based configuration brings:
