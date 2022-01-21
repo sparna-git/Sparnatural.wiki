@@ -3,8 +3,8 @@
 
 ### [🔧 Configuration](https://github.com/sparna-git/Sparnatural/wiki/Configuration)
 
-* This
-* That
+* [OWL-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration)
+* [Datasources Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources)
 
 ---
 
