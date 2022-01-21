@@ -5,7 +5,7 @@ _Des exemples de fonctionnement et de configuration de Sparnatural sont visibles
 
 - Configuration :
   - [Configuration OWL](OWL-based-configuration-fr-FR) - Référence de la configuration de Sparnatural en OWL
-  - [[Configuration des datasources]](OWL-based-configuration-:-datasources-fr-FR) - Référence pour la configuration des datasources sur les propriétés et les classes
+  - [Configuration des datasources](OWL-based-configuration-:-datasources-fr-FR) - Référence pour la configuration des datasources sur les propriétés et les classes
   - [Configuration en JSON](JSON-based-configuration) - Référence pour la configuration en JSON
   - [Intégration avec un index Lucene GraphDB](Integration-with-GraphDB-Lucene-Connector) - Configuration pour l'intégration avec un index Lucene graphDB
 - Intégration dans la page web :
