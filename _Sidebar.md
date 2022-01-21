@@ -3,8 +3,8 @@
 
 ### 👨‍🏫 Configuration
 
-* **[🔧 OWL-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration)**
-* **[⚙️ Datasources Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources)**
+* **[:rainbow: OWL-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration)**
+* **[:rainbow: Datasources Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources)**
 * **[🔧 JSON-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration)**
 * **[⚙️ GraphDB Lucene Configuration](https://github.com/sparna-git/Sparnatural/wiki/Integration-with-GraphDB-Lucene-Connector)**
 
