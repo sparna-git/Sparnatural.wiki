@@ -5,13 +5,13 @@ _Des exemples de fonctionnement et de configuration de Sparnatural sont visibles
 
 - Configuration :
   - [Configuration OWL](OWL-based-configuration-fr-FR) - Référence de la configuration de Sparnatural en OWL
-  - [[OWL-based configuration : datasources]] - Référence pour la configuration des datasources sur les propriétés et les classes
-  - [[JSON-based configuration]] - Référence pour la configuration en JSON
-  - [[Integration with GraphDB Lucene Connector]] - Configuration pour l'intégration avec un index Lucene graphDB
+  - [[Configuration des datasources]](OWL-based-configuration-:-datasources-fr-FR) - Référence pour la configuration des datasources sur les propriétés et les classes
+  - [Configuration en JSON](JSON-based-configuration) - Référence pour la configuration en JSON
+  - [Intégration avec un index Lucene GraphDB](Integration-with-GraphDB-Lucene-Connector) - Configuration pour l'intégration avec un index Lucene graphDB
 - Intégration dans la page web :
-  - [[Javascript integration]] - Référence pour l'intégration Javascript du composant et les paramètres Javascripts
-  - [[Querying a password protected SPARQL endpoint]] - 
+  - [Intégration Javacript](Javascript-integration-fr-FR) - Référence pour l'intégration Javascript du composant dans une page web
+  - [Requêter un endpoint SPARQL protégé par mot de passe](Querying-a-password-protected-SPARQL-endpoint)
   - [[SPARQL service integration]] - **/!\ deprécié** Comment récupérer des contenus de liste et de résultats d'autocompletion en SPARQL
 - Développeurs / Contributeurs :
-  - [[Developing and Compiling]] - Faire des modifications dans le code source et recompiler Sparnatural
+  - [Développer et compiler](Developing-and-Compiling) - Faire des modifications dans le code source et recompiler Sparnatural
   - [[Internal]] - **/!\ deprecated** Documentation pour la structure interne du code

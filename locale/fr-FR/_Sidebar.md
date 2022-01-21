@@ -26,4 +26,4 @@
 
 ---
 
-Documentation dans d'autres langues : [![Anglais](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/GB-ENG.png)](https://github.com/sparna-git/Sparnatural/wiki/Home)
+Documentation dans d'autres langues : [![Anglais](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/GB.png)](https://github.com/sparna-git/Sparnatural/wiki/Home)

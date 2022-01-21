@@ -1,14 +1,15 @@
-This is actually not part of Sparnatural, but of YASQE.
+# Requêter un service SPARQL protégé par mot de passe
 
-For demo pages using the old version of YASGUI, the corresponding archived documentation is at https://web.archive.org/web/20190216123103/http://yasqe.yasgui.org/doc, and the correct JQuery function is at https://stackoverflow.com/a/5507289/189723
+Cette aspect est en fait géré par YASQE, pas par Sparnatural.
 
 ```javascript
 var yasqe = YASQE.fromTextArea(document.getElementById("yasqe"), {
-        sparql : {
-          showQueryButton : true,
-          endpoint : $('#endpoint').text(),
-          beforeSend: function(xhr) { xhr.setRequestHeader("Authorization", "Basic " + btoa(username + ":" + password)); };
-        }
-      });
+  sparql : {
+    showQueryButton : true,
+    endpoint : $('#endpoint').text(),
+    beforeSend: function(xhr) { xhr.setRequestHeader("Authorization", "Basic " + btoa(username + ":" + password)); };
+  }
+});
 ```
 
+Pour les pages de démo utilisant l'ancienne version de YASGUI, la documentation est archivée à https://web.archive.org/web/20190216123103/http://yasqe.yasgui.org/doc, et la fonction JQuery à utiliser est à https://stackoverflow.com/a/5507289/189723
