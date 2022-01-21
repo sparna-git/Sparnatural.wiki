@@ -1,4 +1,6 @@
 
+_For examples of how Sparnatural works and can be configured, have a look at the [**demos folder**](https://github.com/sparna-git/sparnatural.eu/tree/main/demos) of [sparnatural.eu](http://sparnatural.eu) website._
+
 - Configuration :
   - [[OWL-based configuration]] - Reference page and how-to for the OWL-based configuration
   - [[OWL-based configuration : datasources]] - Reference page and how-to to configure the datasources on properties or classes
