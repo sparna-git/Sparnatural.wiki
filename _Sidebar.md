@@ -17,7 +17,10 @@
 
 * [Developing and compiling](https://github.com/sparna-git/Sparnatural/wiki/Developing-and-Compiling)
 
+### :arrow_right: Elsewhere
 
+* [Sparnatural website](http://sparnatural.eu)
+* [Demos](https://github.com/sparna-git/sparnatural.eu/tree/main/demos)
 
 ---
 
