@@ -107,3 +107,25 @@ In this SPARQL query, the following replacements will happen:
 - **`$key`**, if present, will be replaced by the searched key for autocomplete fields;
 
 Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
+
+Here is an example of such a query: (note the use of the placeholder variables that will be replaced with the corresponding values):
+
+```
+SELECT ?uri ?count (CONCAT(STR(?theLabel), ' (', STR(?count), ')') AS ?label)
+WHERE { 
+  { 
+    SELECT DISTINCT ?uri (COUNT(?domain) AS ?count) 
+    WHERE {
+      ?domain a $domain .
+      ?domain $property ?uri .
+      FILTER(isIRI(?uri))
+      # Note how the range criteria is not used in this query 
+    }
+    GROUP BY ?uri
+   }
+   ?uri $labelPath ?theLabel .
+   FILTER(lang(?theLabel) = "" || lang(?theLabel) = $lang) 
+}
+ORDER BY UCASE(?label)
+LIMIT 500
+```
