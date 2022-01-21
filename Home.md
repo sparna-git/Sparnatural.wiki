@@ -1,15 +1,17 @@
 
-_For examples of how Sparnatural works and can be configured, have a look at the [**demos folder**](https://github.com/sparna-git/sparnatural.eu/tree/main/demos) of [sparnatural.eu](http://sparnatural.eu) website._
+# Sparnatural
+
+_Des exemples de fonctionnement et de configuration de Sparnatural sont visibles dans le [**répertoire de démos**](https://github.com/sparna-git/sparnatural.eu/tree/main/demos) du site [sparnatural.eu](http://sparnatural.eu)._
 
 - Configuration :
-  - [[OWL-based configuration]] - Reference page and how-to for the OWL-based configuration
-  - [[OWL-based configuration : datasources]] - Reference page and how-to to configure the datasources on properties or classes
-  - [[JSON-based configuration]] - Reference page for the JSON-based configuration
-  - [[Integration with GraphDB Lucene Connector]] - Special configuration to interact with a GraphDB Lucene index 
-- Integration in webpages :
-  - [[Javascript integration]] - Reference page for Javascript integration and parameters
-  - [[Querying a password protected SPARQL endpoint]]
-  - [[SPARQL service integration]] - **/!\ deprecated** How to fetch autocomplete results and list contents from a SPARQL endpoint
-- Developers :
-  - [[Developing and Compiling]] - How to make modifications to the source code in a development environment and recompile Sparnatural
-  - [[Internal]] - **/!\ deprecated** Internal code structure documentation
+  - [Configuration OWL](OWL-based-configuration-fr-FR) - Référence de la configuration de Sparnatural en OWL
+  - [[OWL-based configuration : datasources]] - Référence pour la configuration des datasources sur les propriétés et les classes
+  - [[JSON-based configuration]] - Référence pour la configuration en JSON
+  - [[Integration with GraphDB Lucene Connector]] - Configuration pour l'intégration avec un index Lucene graphDB
+- Intégration dans la page web :
+  - [[Javascript integration]] - Référence pour l'intégration Javascript du composant et les paramètres Javascripts
+  - [[Querying a password protected SPARQL endpoint]] - 
+  - [[SPARQL service integration]] - **/!\ deprécié** Comment récupérer des contenus de liste et de résultats d'autocompletion en SPARQL
+- Développeurs / Contributeurs :
+  - [[Developing and Compiling]] - Faire des modifications dans le code source et recompiler Sparnatural
+  - [[Internal]] - **/!\ deprecated** Documentation pour la structure interne du code
