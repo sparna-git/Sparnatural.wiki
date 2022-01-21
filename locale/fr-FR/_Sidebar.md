@@ -1,27 +1,27 @@
 
-### [🏡 Accueil](https://github.com/sparna-git/Sparnatural/wiki/Home)
+### [🏡 Accueil](https://github.com/sparna-git/Sparnatural/wiki/Home-fr-FR)
 
 ### :rainbow: Configuration
 
-* [Configuration OWL](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration)
-* [Datasources Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources)
-* [JSON-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration)
-* [GraphDB Lucene Configuration](https://github.com/sparna-git/Sparnatural/wiki/Integration-with-GraphDB-Lucene-Connector)
+* [Configurer en OWL](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-fr-FR)
+* [Configurer des datasources](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources-fr-FR)
+* [Configurer en JSON](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration-fr-FR)
+* [Configurer des index GraphDB Lucene](https://github.com/sparna-git/Sparnatural/wiki/Integration-with-GraphDB-Lucene-Connector-fr-FR)
 
-### 🔧 Javascript integration
+### 🔧 Intégration Javascript
 
-* [Javascript integration](https://github.com/sparna-git/Sparnatural/wiki/Javascript-integration)
-* [Querying password-protected endpoints](https://github.com/sparna-git/Sparnatural/wiki/Querying-a-password-protected-SPARQL-endpoint)
+* [Integration Javascript](https://github.com/sparna-git/Sparnatural/wiki/Javascript-integration-fr-FR)
+* [Requêter des endpoints avec un password](https://github.com/sparna-git/Sparnatural/wiki/Querying-a-password-protected-SPARQL-endpoint-fr-FR)
 
-### :computer: For developers
+### :computer: Pour les développeurs
 
-* [Developing and compiling](https://github.com/sparna-git/Sparnatural/wiki/Developing-and-Compiling)
+* [Compiler Sparnatural](https://github.com/sparna-git/Sparnatural/wiki/Developing-and-Compiling-fr-FR)
 
-### :arrow_right: Elsewhere
+### :arrow_right: Ailleurs...
 
-* [Sparnatural website](http://sparnatural.eu)
+* [Site web sparnatural](http://sparnatural.eu)
 * [Demos](https://github.com/sparna-git/sparnatural.eu/tree/main/demos)
 
 ---
 
-Documentation in other languages : [![French](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/FR.png)](https://github.com/sparna-git/Sparnatural/wiki/Home-fr-FR)
+Documentation dans d'autres langues : [![Anglais](https://github.com/madebybowtie/FlagKit/raw/master/Assets/PNG/GB-ENG.png)](https://github.com/sparna-git/Sparnatural/wiki/Home)
