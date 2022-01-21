@@ -1,14 +1,14 @@
 
 ### [🏡 Home](https://github.com/sparna-git/Sparnatural/wiki/Home)
 
-### 🔧 Configuration
+### :rainbow: Configuration
 
 * [OWL-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration)
 * [Datasources Configuration](https://github.com/sparna-git/Sparnatural/wiki/OWL-based-configuration-%3A-datasources)
 * [JSON-based Configuration](https://github.com/sparna-git/Sparnatural/wiki/JSON-based-configuration)
 * [GraphDB Lucene Configuration](https://github.com/sparna-git/Sparnatural/wiki/Integration-with-GraphDB-Lucene-Connector)
 
-### {} Javascript integration
+### 🔧 Javascript integration
 
 * [Javascript integration](https://github.com/sparna-git/Sparnatural/wiki/Javascript-integration)
 * [Querying password-protected endpoints](https://github.com/sparna-git/Sparnatural/wiki/Querying-a-password-protected-SPARQL-endpoint)
