@@ -427,7 +427,7 @@ e.g. to populate a list with `rdfs:label`s fetched from DBPedia:
       "@id" : "http://labs.sparna.fr/sparnatural-demo-dbpedia/onto#bornIn",
       ...
       "datasource": {
-        "queryTemplate" : "datasources:query_list_rdfslabel_count",
+        "queryTemplate" : "datasources:query_search_label_strstarts",
         "labelProperty" : "http://www.w3.org/2000/01/rdf-schema#label",
         "sparqlEndpointUrl" : "http://dbpedia.org/sparql"
       } 
