@@ -110,7 +110,7 @@ Dans cette requête SPARQL, les remplacements suivants auront lieu :
 
 Jetez un coup d'œil aux requêtes SPARQL préconfigurées sur [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) pour vous aider à démarrer.
 
-Voici un exemple d'une requête : (notez l'utilisation des variables de substitution qui seront remplacées par les valeurs correspondantes):
+Voici un exemple d'une telle requête : (notez l'utilisation des variables de substitution qui seront remplacées par les valeurs correspondantes):
 
 ```
 SELECT ?uri ?count (CONCAT(STR(?theLabel), ' (', STR(?count), ')') AS ?label)
