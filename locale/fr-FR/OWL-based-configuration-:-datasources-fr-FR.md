@@ -2,7 +2,7 @@
 
 ## Datasources : les bases
 
-Comme indiqué dans la référence [[Configuration OWL]], les listes et les propriétés d'autocomplétion dans Sparnatural nécessitent une annotation [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) pour remplir respectivement la liste de valeurs ou les valeurs proposées par l'autocomplétion. Dans sa forme la plus simple et la plus courante, une datasource est essentiellement une requête SPARQL qui renvoie les colonnes attendues à utiliser pour remplir la liste/les valeurs de l'autocomplétion.
+Comme indiqué dans la référence [[OWL-based Configuration]], les listes et les propriétés d'autocomplétion dans Sparnatural nécessitent une annotation [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) pour remplir respectivement la liste de valeurs ou les valeurs proposées par l'autocomplétion. Dans sa forme la plus simple et la plus courante, une datasource est essentiellement une requête SPARQL qui renvoie les colonnes attendues à utiliser pour remplir la liste/les valeurs de l'autocomplétion.
 
 La configuration de l'annotation de la source de données peut être soit :
 
