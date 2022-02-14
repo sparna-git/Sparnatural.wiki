@@ -79,7 +79,7 @@ Si les datasources préconfigurées ne correspondent pas au modèle de données 
    1. [`datasources:query_search_label_strstarts`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_strstarts)
    1. [`datasources:query_search_label_bifcontains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_bifcontains)
 1. et une référence à l'une de ces deux annotations (dans la section "Annotations" de Protégé):
-   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/
+   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/)
    1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelProperty) avec l'IRI de la propriété de label à utiliser
    1. [`datasources:labelPath`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelPath) avec le property path SPARQL à utiliser (en utilisant des crochets, sans préfixe) pour récupérer le label des entités. Cela permet notamment de traiter les situations où les labels sont réifiés comme des entités séparées.
 
