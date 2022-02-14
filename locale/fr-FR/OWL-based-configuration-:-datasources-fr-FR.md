@@ -34,11 +34,12 @@ Vous pouvez trouver ces identifiants dans Protégé quand vous créez l'annotati
 
 [[/images/protege-screenshot-datasources-1.png|Screenshot Protégé datasources]]
 
-### Preconfigured datasources for an AutocompleteProperty
+### Les datasources préconfigurées pour une AutocompleteProperty
 
-Sparnatural comes preconfigured with datasources that can populate autocomplete fields based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either searching by the beginning of the value with `strstarts()`, anywhere in the value with `contains()` or using Virtuoso-specific `bif:contains()` function. Additionnally, a search datasource can search on the URI using the `contains()` function, which is the default behavior.
+Sparnatural est préconfigué avec des datasources qui peuvent remplir des champs d'autocomplétion basés sur `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` ou l'URI de l'entité (qui est le comportement pas défaut). Pour chacune de ces propriétés, il existe trois types de datasources : soit en cherchant au début de la valeur avec `strstarts()`, soit en cherchant n'importe où dans la valeur avec `contains()` ou en utilisant la fonction `bif:contains()` spécifique à Virtuoso. De plus, une datasource de recherche peut aussi rechercher sur l'URI en utilisant la fonction `contains()`, ce qui est le comportement par défaut.
 
-The preconfigured datasource identifiers for an AutocompleteProperty are :
+Les identifiants des datasources préconfigurées pour une AutocompleteProperty sont :
+
 1. [`datasources:search_URI_contains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#search_URI_contains)
 1. [`datasources:search_rdfslabel_strstarts`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#search_rdfslabel_strstarts)
 1. [`datasources:search_rdfslabel_contains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#search_rdfslabel_contains)
@@ -56,14 +57,14 @@ The preconfigured datasource identifiers for an AutocompleteProperty are :
 1. [`datasources:search_schemaname_contains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#search_schemaname_contains)
 1. [`datasources:search_schemaname_bifcontains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#search_schemaname_bifcontains)
 
-Similarly to list datasources, you find these under the "Entity IRI" > "Individuals" tab of Protégé when you edit the `ds:datasource` annotation :
+De même que pour les datasources des listes, vous trouvez ces identifiants sous l'onglet "Entity IRI" > "Individuals" de Protégé quand vous éditez l'annotation `ds:datasource` :
 
 [[/images/protege-screenshot-datasources-2.png|Screenshot Protégé datasources]]
 
 
-## Preconfigured SPARQL query with another property
+## Requête SPARQL préconfigurée avec une autre propriété
 
-### How-to create your own datasource with an existing SPARQL query but using another property
+### Comment créer votre propre datasource à partir d'une requête SPARQL existante mais en utilisant une autre propriété ?
 
 If the preconfigured datasources do not fit the data model to be queried, you have the ability to refer to the same SPARQL queries used by these datasources, but adjust the property to be searched or used as a label. To do so, you need to create a new individual in Protégé, of type `SparqlDatasource`, and provide 2 information:
 
