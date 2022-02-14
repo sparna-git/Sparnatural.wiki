@@ -66,10 +66,10 @@ De même que pour les datasources des listes, vous trouvez ces identifiants sous
 
 ### Comment créer votre propre datasource à partir d'une requête SPARQL existante mais en utilisant une autre propriété ?
 
-If the preconfigured datasources do not fit the data model to be queried, you have the ability to refer to the same SPARQL queries used by these datasources, but adjust the property to be searched or used as a label. To do so, you need to create a new individual in Protégé, of type `SparqlDatasource`, and provide 2 information:
+Si les datasources préconfigurées ne correspondent pas au modèle de données à interroger, vous avez la possibilité de vous référer aux mêmes requêtes SPARQL que celles utilisées par ces datasources, mais en ajustant la propriété à rechercher ou à utiliser comme label. Pour ce faire, vous devez créer un nouvel individu dans Protégé, de type `SparqlDatasource`, et de fournir deux informations : 
 
 
-1. in the "Object property assertion" field of Protégé, a `queryTemplate` reference to one of the preconfigured SPARQL query template, namely:
+1. dans le champ "Object property assertion" de Protégé, une référence `queryTemplate` à l'un des modèles de requêtes SPARQL préconfigurés, à savoir :
    1. [`datasources:query_list_label_alpha`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha)
    1. [`datasources:query_list_label_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_count)
    1. [`datasources:query_list_label_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_alpha_with_count)
@@ -78,11 +78,12 @@ If the preconfigured datasources do not fit the data model to be queried, you ha
    1. [`datasources:query_list_label_with_range_alpha_with_count`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_list_label_with_range_alpha_with_count)
    1. [`datasources:query_search_label_strstarts`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_strstarts)
    1. [`datasources:query_search_label_bifcontains`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#query_search_label_bifcontains)
-1. And one of those 2 Annotations (in the "Annotations" section of Protégé):
-   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelProperty) with the IRI of the label property to use
-   1. [`datasources:labelPath`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelPath) with the SPARQL property path to use (using angle brackets, no prefixes) to fetch the label of entities. In particular this allows to deal with situations where the labels are reified as separate entities.
+1. et une référence à l'une de ces deux annotations (dans la section "Annotations" de Protégé):
+   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/
+   1. [`datasources:labelProperty`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelProperty) avec l'IRI de la propriété de label à utiliser
+   1. [`datasources:labelPath`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#labelPath) avec le property path SPARQL à utiliser (en utilisant des crochets, sans préfixe) pour récupérer le label des entités. Cela permet notamment de traiter les situations où les labels sont réifiés comme des entités séparées.
 
-For example to create a new custom datasource that will use `dc:title` as the label, and use an alphabetical ordering, do the following:
+Par exemple, pour créer une nouvelle datasource personnalisée utilisant `dc:title` comme label, et un ordre alphabétique, faites comme ceci :
 
 [[/images/screencast-protege-custom-datasource-1.gif|Screenshot Protégé custom datasource]]
 
