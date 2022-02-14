@@ -97,16 +97,15 @@ Pour utiliser la portée comme critère dans la requête et filtrer la liste en 
 
 ## Votre propre requête SPARQL
 
+Vous pouvez fournir vos propres requêtes SPARQL pour alimenter les listes ou les suggestions d'autocomplétion. To do so, attach a `queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
 
-You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, attach a `queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
+**La requête SPARQL DOIT retourner 2 variables : `?uri` et `?label`, alimentées comme vous le souhaitez.**
 
-**The SPARQL query MUST return 2 variables : `?uri` and `?label`, populated anyway you like.**
-
-In this SPARQL query, the following replacements will happen:
-- **`$domain`**, if present, will be replaced by the URI of the domain class;
-- **`$range`**, if present, will be replaced by the URI of the range class;
-- **`$property`**, if present, will be replaced by the URI of the property;
-- **`$lang`**, if present, will be replaced by the language Sparnatural is configured with;
+Dans cette requête SPARQL, les remplacements suivants auront lieu :
+- **`$domain`**, si présent, sera remplacé par l'URI de la classe du domaine ;
+- **`$range`**, si présent, sera remplacé par l'URI de la classe de la portée ;
+- **`$property`**, si présent, sera remplacé par l'URI de la propriété ;
+- **`$lang`**, si présent, sera remplacé par la langue de configuration de Sparnatural ;
 - **`$key`**, if present, will be replaced by the searched key for autocomplete fields;
 
 Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
