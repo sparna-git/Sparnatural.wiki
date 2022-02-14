@@ -1,20 +1,20 @@
 # Datasources
 
-## Datasources basics
+## Datasources : les bases
 
-As indicated in the [[OWL-based configuration]] reference, lists and autocomplete properties in Sparnatural require a [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) annotation to populate respectively the list of values or the values proposed by autocompletion. In its simplest and most common form a datasource is basically a SPARQL query that returns the expected columns to be used to populate the list/autocomplete values.
+Comme indiqué dans la référence [[Configuration OWL]], les listes et les propriétés d'autocomplétion dans Sparnatural nécessitent une annotation [`ds:datasource`](http://data.sparna.fr/ontologies/sparnatural-config-datasources#datasource) pour remplir respectivement la liste de valeurs ou les valeurs proposées par l'autocomplétion. Dans sa forme la plus simple et la plus courante, une datasource est essentiellement une requête SPARQL qui renvoie les colonnes attendues à utiliser pour remplir la liste/les valeurs de l'autocomplétion.
 
-The datasource annotation configuration can be either:
+La configuration de l'annotation de la source de données peut être soit :
 
-1. A reference to a pre-configured datasource;
-1. A reference to a pre-configured SPARQL query, plus a property URI to be injected in this query;
-1. Your own SPARQL query;
+1. une référence à une datasource préconfigurée ;
+1. une référence à une datasource préconfigurée, plus l'URI d'une propriété à injecter dans cette requête ;
+1. votre propre requête SPARQL ;
 
-These 3 solutions are described below.
+Ces 3 solutions sont décrites ci-dessous.
 
-## Preconfigured datasources
+## Les datasources préconfigurées
 
-### Preconfigured datasources for a ListProperty
+### Les datasources préconfigurées pour une ListProperty
 
 
 Sparnatural comes preconfigured with datasources that can populate lists based on `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` or the URI of the entity (which is the default behavior). For each of these properties, 3 flavors of datasource exist : either with an alphabetical ordering, an alphabetical ordering plus the count shown in parenthesis, or a descending count ordering.
