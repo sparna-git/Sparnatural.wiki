@@ -97,7 +97,7 @@ Pour utiliser la portée comme critère dans la requête et filtrer la liste en 
 
 ## Votre propre requête SPARQL
 
-Vous pouvez fournir vos propres requêtes SPARQL pour alimenter les listes ou les suggestions d'autocomplétion. To do so, attach a `queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
+Vous pouvez fournir vos propres requêtes SPARQL pour alimenter les listes ou les suggestions d'autocomplétion. Pour le faire, assignez à votre datasource une `queryString` "data property assertion" qui contient la requête SPARQL qui doit être utilisée pour remplir la liste/l'autocomplétion.
 
 **La requête SPARQL DOIT retourner 2 variables : `?uri` et `?label`, alimentées comme vous le souhaitez.**
 
