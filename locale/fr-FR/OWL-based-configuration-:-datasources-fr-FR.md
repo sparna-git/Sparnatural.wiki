@@ -87,14 +87,15 @@ Par exemple, pour créer une nouvelle datasource personnalisée utilisant `dc:ti
 
 [[/images/screencast-protege-custom-datasource-1.gif|Screenshot Protégé custom datasource]]
 
-### Queries without range / queries with range
+### Requêtes sans portée (range)/ requêtes avec portée (range)
 
-The provided queries to populate the lists do **not** use the range of the value as a criteria in the query. In other words, all the values of the given property in the given domain are returned, independantly of their type.
-This is usually sufficient and more performant but this can be a problem if the same property in the same domain can refer to entities of different type in the Sparnatural configuration. For example "Document > creator > Person or Organization".
-To use the range as a criteria in the query and filter the list based on the type of the value, create a datasource based on a query including "..._with_range_..." in its identifier. This will garantee that only values of the selected type will appear in the list.
+Les requêtes fournies pour remplir les listes n'utilisent **pas** la portée de la valeur comme critère dans la requête. En d'autres termes, toutes les valeurs d'une propriété donnée dans un domaine donné sont retournées, indépendamment de leur type.
+C'est généralement suffisant et plus performant, mais cela peut poser un problème si une même propriété dans un même domaine peut faire référence à des entités de type différent dans la configuration de Sparnatural. Par exemple "Document > créateur > Personne ou Organisation".
+
+Pour utiliser la portée comme critère dans la requête et filtrer la liste en fonction du type de la valeur, créez une datasource basée sur une requête incluant "..._with_range_..." dans son identifiant. Cela garantira que seules les valeurs du type sélectionné apparaîtront dans la liste.
 
 
-## Your own SPARQL query
+## Votre propre requête SPARQL
 
 
 You can provide your own SPARQL queries to populate lists or autocomplete suggestions. To do so, attach a `queryString` data property assertion on your datasource object, holding the SPARQL query that should be used to populate the list/autocomplete.
