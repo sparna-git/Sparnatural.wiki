@@ -17,7 +17,7 @@ Ces 3 solutions sont décrites ci-dessous.
 ### Les datasources préconfigurées pour une ListProperty
 
 
-Sparnatural est préconfigué avec des datasources qui peuvent remplir des listes basées sur `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` ou l'URI de l'entité (qui est le comportement pas défaut). Pour chacune de ces propriétés, il existe trois types de datasources : soit un classement alphabétique, soit un classement alphabétique avec le compte indiqué entre parenthèses, soit un classement par ordre décroissant.
+Sparnatural est préconfiguré avec des datasources qui peuvent remplir des listes basées sur `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` ou l'URI de l'entité (qui est le comportement pas défaut). Pour chacune de ces propriétés, il existe trois types de datasources : soit un classement alphabétique, soit un classement alphabétique avec le compte indiqué entre parenthèses, soit un classement par ordre décroissant.
 
 Utilisez l'une de ces sources de données si vos données RDF reposent sur l'une de ces propriétés.
 
@@ -36,7 +36,7 @@ Vous pouvez trouver ces identifiants dans Protégé quand vous créez l'annotati
 
 ### Les datasources préconfigurées pour une AutocompleteProperty
 
-Sparnatural est préconfigué avec des datasources qui peuvent remplir des champs d'autocomplétion basés sur `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` ou l'URI de l'entité (qui est le comportement pas défaut). Pour chacune de ces propriétés, il existe trois types de datasources : soit en cherchant au début de la valeur avec `strstarts()`, soit en cherchant n'importe où dans la valeur avec `contains()` ou en utilisant la fonction `bif:contains()` spécifique à Virtuoso. De plus, une datasource de recherche peut aussi rechercher sur l'URI en utilisant la fonction `contains()`, ce qui est le comportement par défaut.
+Sparnatural est préconfiguré avec des datasources qui peuvent remplir des champs d'autocomplétion basés sur `rdfs:label`, `skos:prefLabel`, `foaf:name`, `dcterms:title`, `schema:name` ou l'URI de l'entité (qui est le comportement pas défaut). Pour chacune de ces propriétés, il existe trois types de datasources : soit en cherchant au début de la valeur avec `strstarts()`, soit en cherchant n'importe où dans la valeur avec `contains()` ou en utilisant la fonction `bif:contains()` spécifique à Virtuoso. De plus, une datasource de recherche peut aussi rechercher sur l'URI en utilisant la fonction `contains()`, ce qui est le comportement par défaut.
 
 Les identifiants des datasources préconfigurées pour une AutocompleteProperty sont :
 
