@@ -106,11 +106,11 @@ Dans cette requête SPARQL, les remplacements suivants auront lieu :
 - **`$range`**, si présent, sera remplacé par l'URI de la classe de la portée ;
 - **`$property`**, si présent, sera remplacé par l'URI de la propriété ;
 - **`$lang`**, si présent, sera remplacé par la langue de configuration de Sparnatural ;
-- **`$key`**, if present, will be replaced by the searched key for autocomplete fields;
+- **`$key`**, si présent, sera remplacé par la chaîne recherchée pour les champs d'autocomplétion ;
 
-Take a look at the preconfigured SPARQL queries in the [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) to get you started.
+Jetez un coup d'œil aux requêtes SPARQL préconfigurées sur [Sparnatural datasources ontology](http://data.sparna.fr/ontologies/sparnatural-config-datasources) pour vous aider à démarrer.
 
-Here is an example of such a query: (note the use of the placeholder variables that will be replaced with the corresponding values):
+Voici un exemple d'une requête : (notez l'utilisation des variables de substitution qui seront remplacées par les valeurs correspondantes):
 
 ```
 SELECT ?uri ?count (CONCAT(STR(?theLabel), ' (', STR(?count), ')') AS ?label)
