@@ -76,6 +76,8 @@ A typical integration in a web page looks like this :
 | A Javascript object providing the necessary functions for the date widget. See the [dates reference](#dates-reference) below. |
 | **onQueryUpdated** |  |
 | A Javascript `function(queryString, queryJson) { ... }` taking as a parameter the SPARQL query String and the SPARQL query JSON data structure. See the [onQueryUpdated reference](#onQueryUpdated-reference) below| 
+| **onSubmit** |  |
+| A Javascript `function(form) { ... }` that is triggered when the submit button inside Sparnatural is clicked. This function is optional, if not provided, no submit button is displayed. See the See the [onSubmit reference](#onSubmit-reference) below| 
 | **tooltipConfig** |  |
 | The tooltip configuration object. Possible configuration options are described in [Tippy documentation here](https://atomiks.github.io/tippyjs/v6/all-props/). Defaults to : <pre>{ <br />  allowHTML: true,<br />  plugins: [], <br />  placement: 'right-start',<br />  offset: [5, 5],<br />  theme: 'sparnatural',<br />  arrow: false,<br />  delay: [800, 100],<br />  duration: [200, 200]<br />}</pre> | 
 | **localCacheDataTtl** **/!\ beta feature** | 1000 * 60 * 60 * 24 |
@@ -231,4 +233,43 @@ The `onQueryUpdated` function is called everytime the query is modified :
 onQueryUpdated : function (queryString, queryJson) {
 	console.log(queryString) ;
 }
+```
+
+### onSubmit reference
+
+The `onSubmit` function is called when the submit button is clicked. Sparnatural listens for other events to update the state of the button (loading/not loading state and active/disabled state). The functions are:
+  - `enableLoading()`
+  - `disableLoading()`
+
+`enableLoading()` should be called inside the `onSubmit()` method and `disableLoading()` when the query has returned. In a typical integration with YasGUI this looks like this:
+
+```javascript
+      var sparnatural;
+      $( document ).ready(function($) {          
+
+        sparnatural = document.getElementById('sparnatural-container').Sparnatural({
+          // ...
+          onQueryUpdated: function(queryString, queryJson) {
+            // store the query in yasqe
+            yasqe.setValue(queryString);
+          },
+          // triggered when "play" button is clicked
+          onSubmit: function(form) {
+            // enable loader on button
+            form.sparnatural.enableLoading() ; 
+            // trigger the query from YasQE
+            yasqe.query();
+          },
+        });
+      }) ;
+
+      const yasqe = new Yasqe(document.getElementById("yasqe"));
+      const yasr = new Yasr(document.getElementById("yasr"));
+
+      yasqe.on("queryResponse", function(_yasqe, response, duration) {
+        // print the responses in YASR
+        yasr.setResponse(response, duration);
+        // disable load on Sparnatural
+        sparnatural.disableLoading() ;
+      }); 
 ```
